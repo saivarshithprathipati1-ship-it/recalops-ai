@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-17T15:32:32.716640+00:00",
+  "scikit_learn_version": "1.9.1",
+  "models": {
+    "anomaly_detector.joblib": {
+      "sha256": "69b90e993d9f7021d826a034bc514469573c6e540fe2af7fb358d8a86988b55c",
+      "bytes": 3742041
+    },
+    "failure_predictor.joblib": {
+      "sha256": "945738d0663f1058402d873896342268906ecef7197e00d75b82a0efcc5673ca",
+      "bytes": 205740
+    },
+    "incident_classifier.joblib": {
+      "sha256": "2d7132d594bdef2440bf7b8fe9474c5daa63fbc7eb2a78832c03d78472b7ef6c",
+      "bytes": 11508
+    },
+    "severity_predictor.joblib": {
+      "sha256": "2f7ac7bc467e59311daa44ac3e76f09b31220cd479cb169f5c0d0b2671b467a7",
+      "bytes": 3855673
+    }
+  },
+  "production_validated": false
+}

@@ -1,0 +1,161 @@
+{
+    "data_source": "synthetic",
+    "test_set": "Previously evaluated original test split",
+    "selected_contamination": 0.2,
+    "validation_trials": [
+        {
+            "contamination": 0.03,
+            "accuracy": 72.12,
+            "precision": 95.17,
+            "recall": 56.91,
+            "f1_score": 71.23,
+            "confusion_matrix": [
+                [
+                    301,
+                    14
+                ],
+                [
+                    209,
+                    276
+                ]
+            ]
+        },
+        {
+            "contamination": 0.05,
+            "accuracy": 78.12,
+            "precision": 94.29,
+            "recall": 68.04,
+            "f1_score": 79.04,
+            "confusion_matrix": [
+                [
+                    295,
+                    20
+                ],
+                [
+                    155,
+                    330
+                ]
+            ]
+        },
+        {
+            "contamination": 0.1,
+            "accuracy": 81.5,
+            "precision": 90.41,
+            "recall": 77.73,
+            "f1_score": 83.59,
+            "confusion_matrix": [
+                [
+                    275,
+                    40
+                ],
+                [
+                    108,
+                    377
+                ]
+            ]
+        },
+        {
+            "contamination": 0.15,
+            "accuracy": 85.25,
+            "precision": 87.84,
+            "recall": 87.84,
+            "f1_score": 87.84,
+            "confusion_matrix": [
+                [
+                    256,
+                    59
+                ],
+                [
+                    59,
+                    426
+                ]
+            ]
+        },
+        {
+            "contamination": 0.2,
+            "accuracy": 86.5,
+            "precision": 85.9,
+            "recall": 92.99,
+            "f1_score": 89.31,
+            "confusion_matrix": [
+                [
+                    241,
+                    74
+                ],
+                [
+                    34,
+                    451
+                ]
+            ]
+        },
+        {
+            "contamination": 0.25,
+            "accuracy": 85.88,
+            "precision": 83.33,
+            "recall": 95.88,
+            "f1_score": 89.17,
+            "confusion_matrix": [
+                [
+                    222,
+                    93
+                ],
+                [
+                    20,
+                    465
+                ]
+            ]
+        },
+        {
+            "contamination": 0.3,
+            "accuracy": 85.25,
+            "precision": 81.8,
+            "recall": 97.32,
+            "f1_score": 88.89,
+            "confusion_matrix": [
+                [
+                    210,
+                    105
+                ],
+                [
+                    13,
+                    472
+                ]
+            ]
+        }
+    ],
+    "baseline": {
+        "accuracy": 73.8,
+        "precision": 92.38,
+        "recall": 61.94,
+        "f1_score": 74.16,
+        "confusion_matrix": [
+            [
+                362,
+                31
+            ],
+            [
+                231,
+                376
+            ]
+        ]
+    },
+    "candidate": {
+        "accuracy": 84.8,
+        "precision": 85.05,
+        "recall": 90.94,
+        "f1_score": 87.9,
+        "confusion_matrix": [
+            [
+                296,
+                97
+            ],
+            [
+                55,
+                552
+            ]
+        ]
+    },
+    "f1_improvement_percentage_points": 13.74,
+    "candidate_saved": true,
+    "production_model_replaced": false
+}

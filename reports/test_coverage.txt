@@ -1,0 +1,57 @@
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+...............................................                          [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                   Stmts   Miss  Cover
+----------------------------------------------------------
+backend/__init__.py                        0      0   100%
+backend/agents/__init__.py                 0      0   100%
+backend/agents/incident_agent.py          43      7    84%
+backend/agents/local_diagnostics.py       15      2    87%
+backend/agents/orchestrator.py            24      7    71%
+backend/app.py                            86     12    86%
+backend/config.py                         16      0   100%
+backend/database.py                       42     15    64%
+backend/memory/__init__.py                 0      0   100%
+backend/memory/feedback.py                49      5    90%
+backend/memory/hindsight_client.py        39      8    79%
+backend/memory/learning_service.py        72     13    82%
+backend/memory/local_store.py             22      0   100%
+backend/ml/__init__.py                     0      0   100%
+backend/ml/anomaly_detection.py           60     35    42%
+backend/ml/evaluation.py                  92     16    83%
+backend/ml/failure_predictor.py          115     66    43%
+backend/ml/generate_dataset.py            78     78     0%
+backend/ml/generate_timeseries.py         80     80     0%
+backend/ml/incident_classifier.py         56     35    38%
+backend/ml/model_manifest.py              26      5    81%
+backend/ml/predict.py                    166     15    91%
+backend/ml/preprocessing.py               60     23    62%
+backend/ml/severity_predictor.py          70     45    36%
+backend/ml/tune_anomaly.py                74     74     0%
+backend/models/__init__.py                 7      0   100%
+backend/models/incident.py                21      0   100%
+backend/models/incident_log.py            14      0   100%
+backend/models/learning_record.py         19      0   100%
+backend/models/prediction.py              19      0   100%
+backend/models/resolution.py              16      0   100%
+backend/models/user.py                    14      0   100%
+backend/routes/incident_logs.py           58      9    84%
+backend/routes/incidents.py              148     34    77%
+backend/routes/memory.py                  25      2    92%
+backend/routes/ml_analytics.py            40      7    82%
+backend/routes/predictions.py            135     17    87%
+backend/routes/resolutions.py            127     35    72%
+backend/routes/telemetry.py              122     30    75%
+backend/telemetry/__init__.py              0      0   100%
+backend/telemetry/alerts.py               56      3    95%
+backend/telemetry/collector.py            51     16    69%
+backend/telemetry/instrumentation.py      38      3    92%
+backend/telemetry/storage.py              65     13    80%
+backend/telemetry/worker.py               36      5    86%
+----------------------------------------------------------
+TOTAL                                   2296    715    69%
+Coverage JSON written to file /tmp/recallops-verified-coverage.json
+191 passed in 30.13s

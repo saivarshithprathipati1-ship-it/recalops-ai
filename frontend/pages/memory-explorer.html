@@ -7,23 +7,22 @@
   <meta name="theme-color" content="#080d18">
   <title>Hindsight Memory | RecallOps AI</title>
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/pages.css">
-  <script src="../js/config.js" defer></script>
-  <script src="../js/pages.js" defer></script>
-  <script src="../js/memory-explorer.js" defer></script>
+  <link rel="stylesheet" href="../css/live.css">
+  <script src="../js/live.js" defer></script>
 </head>
 
 <body>
+<a class="skip-link" href="#liveRoot">Skip to content</a>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="../index.html">
-      <span class="brand-mark">R</span>
+      <span class="brand-mark" aria-hidden="true">R</span>
       <span class="brand-copy"><strong>RecallOps<span>AI</span></strong><small>INCIDENT INTELLIGENCE</small></span>
     </a>
 
     <div class="workspace-switcher">
       <span class="workspace-avatar">P</span>
-      <span><b>Platform workspace</b><small>Production environment</small></span>
+      <span><b>Platform workspace</b><small>Local / cloud workspace</small></span>
       <span class="chevron">⌄</span>
     </div>
 
@@ -35,7 +34,7 @@
       <a href="ai-workspace.html" class="nav-item"><span class="nav-icon">✳</span>AI investigation</a>
 
       <p class="nav-caption nav-gap">INTELLIGENCE</p>
-      <a href="memory-explorer.html" class="nav-item active"><span class="nav-icon">◉</span>Hindsight memory</a>
+      <a href="memory-explorer.html" class="nav-item active" aria-current="page"><span class="nav-icon">◉</span>Hindsight memory</a>
       <a href="ml-analytics.html" class="nav-item"><span class="nav-icon">⌗</span>ML observability</a>
 
       <p class="nav-caption nav-gap">CONFIGURATION</p>
@@ -43,232 +42,21 @@
     </nav>
 
     <div class="sidebar-footer">
-      <div class="connection-row">
-        <span class="pulse-dot"></span><span>API connection</span><b>Preview</b>
-      </div>
+      <div class="connection-row"><span class="pulse-dot"></span><span>API</span><b id="liveConnection">Checking</b></div>
       <div class="user-card">
         <div class="user-avatar">SV</div>
-        <div><b>Workspace admin</b><small>Frontend preview</small></div>
+        <div><b>Workspace admin</b><small>Connected workspace</small></div>
       </div>
     </div>
   </aside>
 
   <main class="main-area">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
-        <div class="breadcrumb">Workspace <span>/</span> <b>Hindsight memory</b></div>
-      </div>
-      <div class="topbar-actions">
-        <div class="environment-pill"><span class="pulse-dot"></span> PRODUCTION</div>
-        <span class="memory-demo-tag">DEMO DATA</span>
-      </div>
-    </header>
-
-    <div class="page-content memory-page">
-
-      <section class="page-heading">
-        <div>
-          <div class="eyebrow"><span class="eyebrow-line"></span>HINDSIGHT INTELLIGENCE</div>
-          <h1>Memory explorer</h1>
-          <p class="subheading">Recall historical incidents, discover patterns and learn from verified engineering outcomes.</p>
-        </div>
-        <div class="heading-actions">
-          <button class="button button-secondary" id="resetMemoryFilters" type="button">↻ Reset filters</button>
-          <a href="incidents.html" class="button button-secondary">← Incidents</a>
-        </div>
-      </section>
-
-      <section class="memory-banner">
-        <span class="memory-banner-icon">◉</span>
-        <div>
-          <b>Historical memory preview</b>
-          <p>These sample records demonstrate how RecallOps AI can retain, recall and reflect on incident knowledge.</p>
-        </div>
-        <span class="preview-tag">LOCAL PREVIEW</span>
-      </section>
-
-      <!-- Memory metrics -->
-      <section class="memory-metrics">
-        <article class="panel memory-metric">
-          <div class="memory-metric-head"><span>Total memories</span><i>◉</i></div>
-          <strong id="memoryTotal">42</strong>
-          <small>Recorded knowledge entries</small>
-        </article>
-        <article class="panel memory-metric">
-          <div class="memory-metric-head"><span>Incident patterns</span><i>⌘</i></div>
-          <strong id="memoryPatterns">18</strong>
-          <small>Recognized patterns</small>
-        </article>
-        <article class="panel memory-metric">
-          <div class="memory-metric-head"><span>Verified resolutions</span><i>✓</i></div>
-          <strong id="memoryVerified">31</strong>
-          <small>Successful outcomes</small>
-        </article>
-        <article class="panel memory-metric">
-          <div class="memory-metric-head"><span>Knowledge categories</span><i>▤</i></div>
-          <strong id="memoryCategories">5</strong>
-          <small>Organized memory types</small>
-        </article>
-      </section>
-
-      <!-- Memory lifecycle -->
-      <section class="panel memory-lifecycle">
-        <div class="panel-heading">
-          <div>
-            <div class="panel-kicker">MEMORY INTELLIGENCE LIFECYCLE</div>
-            <h2>Retain · Recall · Reflect</h2>
-            <p>How historical engineering knowledge supports future incident investigations.</p>
-          </div>
-        </div>
-
-        <div class="memory-lifecycle-grid">
-          <article>
-            <span class="lifecycle-icon retain">↓</span>
-            <div><b>01 · Retain</b><p>Store incident context, evidence and verified outcomes.</p></div>
-          </article>
-          <article>
-            <span class="lifecycle-icon recall">⌕</span>
-            <div><b>02 · Recall</b><p>Find related historical incidents and relevant solutions.</p></div>
-          </article>
-          <article>
-            <span class="lifecycle-icon reflect">✳</span>
-            <div><b>03 · Reflect</b><p>Learn from successful and unsuccessful resolution approaches.</p></div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Memory list -->
-      <section class="panel memory-list-panel">
-        <div class="panel-heading memory-list-heading">
-          <div>
-            <div class="panel-kicker">KNOWLEDGE REPOSITORY</div>
-            <h2>Historical incident memories</h2>
-            <p>Search and inspect stored incident knowledge.</p>
-          </div>
-          <span id="memoryResultCount" class="memory-count">6 memories</span>
-        </div>
-
-        <div class="memory-filters">
-          <label class="memory-search">
-            <span>⌕</span>
-            <input id="memorySearch" type="search" placeholder="Search memory ID, incident, service or keyword..." autocomplete="off">
-          </label>
-
-          <select id="memoryTypeFilter" aria-label="Filter memory type">
-            <option value="all">All categories</option>
-            <option value="resolution">Resolution</option>
-            <option value="pattern">Pattern</option>
-            <option value="failure">Failed approach</option>
-            <option value="diagnostic">Diagnostic</option>
-            <option value="prevention">Prevention</option>
-          </select>
-
-          <select id="memorySeverityFilter" aria-label="Filter severity">
-            <option value="all">All severities</option>
-            <option value="critical">Critical</option>
-            <option value="high">High</option>
-            <option value="medium">Medium</option>
-            <option value="low">Low</option>
-          </select>
-        </div>
-
-        <div class="memory-table-scroll">
-          <table class="memory-table">
-            <thead>
-              <tr>
-                <th>MEMORY</th>
-                <th>INCIDENT / SERVICE</th>
-                <th>CATEGORY</th>
-                <th>SEVERITY</th>
-                <th>CONFIDENCE</th>
-                <th>OUTCOME</th>
-                <th>ACTION</th>
-              </tr>
-            </thead>
-            <tbody id="memoryTableBody"></tbody>
-          </table>
-        </div>
-
-        <div class="memory-empty" id="memoryEmpty" hidden>
-          <span>⌕</span>
-          <b>No matching memories</b>
-          <p>Try a different keyword or filter.</p>
-          <button class="button button-secondary" id="clearMemoryFilters" type="button">Clear filters</button>
-        </div>
-
-        <div class="memory-table-footer">
-          <span id="memoryTableSummary">Showing 6 sample memories</span>
-          <span>DEMO REPOSITORY</span>
-        </div>
-      </section>
-
-      <!-- Memory details -->
-      <section class="panel memory-detail-panel" id="memoryDetail" hidden>
-        <div class="panel-heading memory-detail-heading">
-          <div>
-            <div class="panel-kicker">MEMORY RECORD DETAILS</div>
-            <h2 id="memoryDetailTitle">Memory details</h2>
-            <p id="memoryDetailSubtitle">Historical engineering context</p>
-          </div>
-          <button class="button button-secondary" id="closeMemoryDetail" type="button">✕ Close</button>
-        </div>
-
-        <div class="memory-detail-grid">
-          <div class="memory-detail-main">
-            <section class="memory-detail-section">
-              <h3>Incident context</h3>
-              <p id="memoryDescription"></p>
-              <div class="memory-detail-meta">
-                <div><small>MEMORY ID</small><b id="memoryDetailId">—</b></div>
-                <div><small>SERVICE</small><b id="memoryDetailService">—</b></div>
-                <div><small>SEVERITY</small><b id="memoryDetailSeverity">—</b></div>
-                <div><small>OUTCOME</small><b id="memoryDetailOutcome">—</b></div>
-              </div>
-            </section>
-
-            <section class="memory-detail-section">
-              <h3>Root cause recorded</h3>
-              <div class="memory-insight-box"><span>✳</span><p id="memoryRootCause"></p></div>
-            </section>
-
-            <section class="memory-detail-section">
-              <h3>Verified resolution approach</h3>
-              <ul id="memoryResolution"></ul>
-            </section>
-
-            <section class="memory-detail-section">
-              <h3>Lessons learned</h3>
-              <p id="memoryLessons"></p>
-            </section>
-          </div>
-
-          <aside class="memory-detail-side">
-            <section class="memory-detail-section">
-              <h3>Related incident memories</h3>
-              <div id="relatedMemories"></div>
-            </section>
-            <section class="memory-detail-section">
-              <h3>Memory tags</h3>
-              <div id="memoryTags" class="memory-tags"></div>
-            </section>
-            <section class="memory-detail-section">
-              <h3>Similarity score</h3>
-              <strong class="memory-detail-score" id="memoryDetailScore">—</strong>
-              <p class="memory-score-note">Illustrative similarity score for this frontend demonstration, not a live retrieval result.</p>
-            </section>
-          </aside>
-        </div>
-      </section>
-
-      <footer class="page-footer">
-        <span>RecallOps AI · Incident Response Agent</span>
-        <span>Hindsight memory <b>v0.5.0</b></span>
-      </footer>
+    <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="menuToggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace / <b>Memory explorer</b></div></div><span id="modeLabel" class="environment-pill">Connecting</span></header>
+    <div class="page-content live-page" id="liveRoot" tabindex="-1" data-page="memory-explorer">
+      <section class="page-heading"><div><h1>Memory explorer</h1><p id="pageDescription" class="subheading"></p></div></section>
+      <p id="liveNotice" role="status" aria-live="polite"></p><div id="liveContent"></div>
     </div>
   </main>
 </div>
-
-<div class="toast-region" id="toastRegion" aria-live="polite"></div>
 </body>
 </html>

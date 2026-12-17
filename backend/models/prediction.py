@@ -10,7 +10,8 @@ from sqlalchemy import (
     Numeric,
     text
 )
-from sqlalchemy.dialects.postgresql import UUID, JSONB
+from sqlalchemy import Uuid as UUID, JSON
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.database import Base
@@ -22,7 +23,7 @@ class Prediction(Base):
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
         primary_key=True,
-        server_default=text("gen_random_uuid()")
+        default=uuid.uuid4
     )
 
     incident_id: Mapped[uuid.UUID] = mapped_column(
@@ -52,14 +53,14 @@ class Prediction(Base):
     )
 
     prediction_details: Mapped[dict[str, Any] | None] = mapped_column(
-        JSONB,
+        JSON().with_variant(JSONB, "postgresql"),
         nullable=True
     )
 
     created_at: Mapped[object | None] = mapped_column(
         DateTime(),
         nullable=True,
-        server_default=text("now()")
+        server_default=text("CURRENT_TIMESTAMP")
     )
 
     incident: Mapped["Incident"] = relationship(

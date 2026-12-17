@@ -74,6 +74,35 @@ def compare_memory(error_log):
     return comparison
 
 
+def evaluate_scenarios(scenarios, runner=process_incident):
+    """Run a controlled A/B comparison and report observations only.
+
+    ``scenarios`` is a list of predefined log strings. The function deliberately
+    does not calculate an accuracy improvement because no ground-truth labels
+    are available here.
+    """
+    results = []
+    for name, error_log in scenarios.items():
+        without = runner(error_log=error_log, use_memory=False)
+        with_memory = runner(error_log=error_log, use_memory=True)
+        results.append({
+            "scenario": name,
+            "without_hindsight": {
+                "severity": without.get("severity"),
+                "memory_count": without.get("memory_count", 0),
+                "root_cause_present": bool(without.get("probable_root_cause")),
+            },
+            "with_hindsight": {
+                "severity": with_memory.get("severity"),
+                "memory_count": with_memory.get("memory_count", 0),
+                "root_cause_present": bool(with_memory.get("probable_root_cause")),
+            },
+            "observed_memory_added": with_memory.get("memory_count", 0) > 0,
+            "accuracy_improvement_claimed": False,
+        })
+    return {"scenarios": results, "ground_truth_available": False}
+
+
 if __name__ == "__main__":
 
     sample_log = """

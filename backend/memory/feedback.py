@@ -1,4 +1,5 @@
 import json
+import os
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -160,7 +161,8 @@ It is not evidence of a real production incident.
         "synthetic": synthetic,
         "memory_stored": True,
         "timestamp": timestamp,
-        "message": "Verified feedback stored in Hindsight."
+        "memory_provider": "local_demo" if os.getenv("RECALLOPS_MODE", "demo") == "demo" else "hindsight",
+        "message": "Verified feedback stored in local demo memory." if os.getenv("RECALLOPS_MODE", "demo") == "demo" else "Verified feedback stored in Hindsight."
     }
 
 

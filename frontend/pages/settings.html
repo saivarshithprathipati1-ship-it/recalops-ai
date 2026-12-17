@@ -7,22 +7,21 @@
   <meta name="theme-color" content="#080d18">
   <title>Workspace Settings | RecallOps AI</title>
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/pages.css">
-  <script src="../js/config.js" defer></script>
-  <script src="../js/pages.js" defer></script>
-  <script src="../js/settings.js" defer></script>
+  <link rel="stylesheet" href="../css/live.css">
+  <script src="../js/live.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#liveRoot">Skip to content</a>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="../index.html">
-      <span class="brand-mark">R</span>
+      <span class="brand-mark" aria-hidden="true">R</span>
       <span class="brand-copy"><strong>RecallOps<span>AI</span></strong><small>INCIDENT INTELLIGENCE</small></span>
     </a>
 
     <div class="workspace-switcher">
       <span class="workspace-avatar">P</span>
-      <span><b>Platform workspace</b><small>Production environment</small></span>
+      <span><b>Platform workspace</b><small>Local / cloud workspace</small></span>
       <span class="chevron">⌄</span>
     </div>
 
@@ -38,233 +37,25 @@
       <a href="ml-analytics.html" class="nav-item"><span class="nav-icon">⌗</span>ML observability</a>
 
       <p class="nav-caption nav-gap">CONFIGURATION</p>
-      <a href="settings.html" class="nav-item active"><span class="nav-icon">⚙</span>Settings</a>
+      <a href="settings.html" class="nav-item active" aria-current="page"><span class="nav-icon">⚙</span>Settings</a>
     </nav>
 
     <div class="sidebar-footer">
-      <div class="connection-row">
-        <span class="pulse-dot"></span>
-        <span>API connection</span>
-        <b id="sidebarApiStatus">Not tested</b>
-      </div>
+      <div class="connection-row"><span class="pulse-dot"></span><span>API</span><b id="liveConnection">Checking</b></div>
       <div class="user-card">
         <div class="user-avatar">SV</div>
-        <div><b>Workspace admin</b><small>Frontend preview</small></div>
+        <div><b>Workspace admin</b><small>Connected workspace</small></div>
       </div>
     </div>
   </aside>
 
   <main class="main-area">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
-        <div class="breadcrumb">Workspace <span>/</span> <b>Configuration</b></div>
-      </div>
-      <div class="topbar-actions">
-        <div class="environment-pill"><span class="pulse-dot"></span> PRODUCTION</div>
-      </div>
-    </header>
-
-    <div class="page-content settings-page">
-      <section class="page-heading">
-        <div>
-          <div class="eyebrow"><span class="eyebrow-line"></span>WORKSPACE CONFIGURATION</div>
-          <h1>Workspace settings</h1>
-          <p class="subheading">Manage your API connection, application preferences and workspace configuration.</p>
-        </div>
-        <a class="button button-secondary" href="../index.html">← Back to overview</a>
-      </section>
-
-      <section class="settings-banner">
-        <span class="settings-banner-icon">⚙</span>
-        <div>
-          <b>Workspace configuration</b>
-          <p>Configure your local or remote backend connection. Changes to the API URL are stored in this browser.</p>
-        </div>
-        <span class="settings-preview-tag">FRONTEND SETTINGS</span>
-      </section>
-
-      <div class="settings-layout">
-        <div class="settings-main">
-
-          <section class="panel settings-card">
-            <div class="settings-section-heading">
-              <div>
-                <div class="panel-kicker">01 / CONNECTION</div>
-                <h2>Backend API connection</h2>
-                <p>Configure the Flask backend endpoint used by RecallOps AI.</p>
-              </div>
-              <span class="settings-section-icon">↔</span>
-            </div>
-
-            <label class="field-label" for="apiBase">API BASE URL</label>
-            <input
-              id="apiBase"
-              class="text-input"
-              type="url"
-              placeholder="http://127.0.0.1:5000"
-              autocomplete="url"
-              spellcheck="false"
-            >
-            <p class="settings-help">Example: http://127.0.0.1:5000</p>
-
-            <div class="settings-connection-preview">
-              <div>
-                <small>CURRENT CONNECTION</small>
-                <strong id="currentApiUrl">http://127.0.0.1:5000</strong>
-              </div>
-              <span id="connectionBadge" class="settings-status neutral">NOT TESTED</span>
-            </div>
-
-            <div class="settings-actions">
-              <button id="saveApi" class="button button-primary" type="button">Save connection</button>
-              <button id="testApi" class="button button-secondary" type="button">↻ Test connection</button>
-              <button id="resetApi" class="button button-secondary" type="button">Reset default</button>
-            </div>
-
-            <div id="apiFeedback" class="settings-feedback" role="status" aria-live="polite">
-              Enter your backend URL and test the health endpoint.
-            </div>
-          </section>
-
-          <section class="panel settings-card">
-            <div class="settings-section-heading">
-              <div>
-                <div class="panel-kicker">02 / APPLICATION</div>
-                <h2>Application preferences</h2>
-                <p>Choose how the frontend behaves in this browser.</p>
-              </div>
-              <span class="settings-section-icon">◈</span>
-            </div>
-
-            <div class="settings-preference">
-              <div>
-                <b>Automatic API health check</b>
-                <small>Test the backend connection when opening Settings.</small>
-              </div>
-              <label class="settings-toggle">
-                <input id="autoHealth" type="checkbox" checked>
-                <span></span>
-              </label>
-            </div>
-
-            <div class="settings-preference">
-              <div>
-                <b>Show demo data indicators</b>
-                <small>Clearly label sample data while backend services are unavailable.</small>
-              </div>
-              <label class="settings-toggle">
-                <input id="showDemo" type="checkbox" checked>
-                <span></span>
-              </label>
-            </div>
-
-            <div class="settings-preference">
-              <div>
-                <b>Confirm before clearing settings</b>
-                <small>Ask for confirmation before resetting browser preferences.</small>
-              </div>
-              <label class="settings-toggle">
-                <input id="confirmReset" type="checkbox" checked>
-                <span></span>
-              </label>
-            </div>
-
-            <div class="settings-actions">
-              <button id="savePreferences" class="button button-primary" type="button">Save preferences</button>
-            </div>
-            <div id="preferencesFeedback" class="settings-feedback" role="status" aria-live="polite"></div>
-          </section>
-
-          <section class="panel settings-card">
-            <div class="settings-section-heading">
-              <div>
-                <div class="panel-kicker">03 / PERFORMANCE</div>
-                <h2>Request configuration</h2>
-                <p>Set the maximum time the frontend waits for an API response.</p>
-              </div>
-              <span class="settings-section-icon">◷</span>
-            </div>
-
-            <label class="field-label" for="requestTimeout">REQUEST TIMEOUT</label>
-            <select id="requestTimeout" class="settings-select">
-              <option value="8000">8 seconds</option>
-              <option value="15000">15 seconds</option>
-              <option value="30000" selected>30 seconds</option>
-              <option value="60000">60 seconds</option>
-            </select>
-            <p class="settings-help">This browser preference is saved locally. Existing API scripts must read this setting to use it.</p>
-            <div class="settings-actions">
-              <button id="saveTimeout" class="button button-primary" type="button">Save timeout</button>
-            </div>
-            <div id="timeoutFeedback" class="settings-feedback" role="status" aria-live="polite"></div>
-          </section>
-
-          <section class="panel settings-card settings-danger-card">
-            <div class="settings-section-heading">
-              <div>
-                <div class="panel-kicker">04 / DATA MANAGEMENT</div>
-                <h2>Browser configuration</h2>
-                <p>Remove locally saved RecallOps AI settings from this browser.</p>
-              </div>
-              <span class="settings-section-icon danger-icon">!</span>
-            </div>
-            <p class="settings-help">This only clears the settings stored by this frontend. It does not delete backend records, incidents or memory data.</p>
-            <button id="clearSettings" class="button settings-danger-button" type="button">Clear saved settings</button>
-            <div id="clearFeedback" class="settings-feedback" role="status" aria-live="polite"></div>
-          </section>
-        </div>
-
-        <aside class="settings-side">
-          <section class="panel settings-status-card">
-            <div class="panel-kicker">SYSTEM STATUS</div>
-            <h2>Connection overview</h2>
-            <div class="settings-status-row">
-              <span>Frontend</span><b class="settings-status-good">Available</b>
-            </div>
-            <div class="settings-status-row">
-              <span>Backend API</span><b id="overviewApiStatus">Not tested</b>
-            </div>
-            <div class="settings-status-row">
-              <span>Health endpoint</span><b id="healthEndpoint">/api/health</b>
-            </div>
-            <div class="settings-status-row">
-              <span>Storage</span><b>Browser local</b>
-            </div>
-            <div class="settings-status-foot">
-              <span class="settings-status-indicator"></span>
-              <span id="lastChecked">Waiting for connection test</span>
-            </div>
-          </section>
-
-          <section class="panel settings-security-card">
-            <div class="panel-kicker">SECURITY</div>
-            <h2>Configuration safety</h2>
-            <div class="settings-security-item"><span>✓</span><p>Do not store API secrets in frontend JavaScript.</p></div>
-            <div class="settings-security-item"><span>✓</span><p>Use HTTPS when connecting to a remote production API.</p></div>
-            <div class="settings-security-item"><span>✓</span><p>Validate backend input independently of frontend validation.</p></div>
-            <div class="settings-security-item"><span>✓</span><p>Restrict production access through backend authentication.</p></div>
-          </section>
-
-          <section class="panel settings-info-card">
-            <div class="panel-kicker">ABOUT</div>
-            <h2>RecallOps AI</h2>
-            <p>Incident Response Agent</p>
-            <div class="settings-about-row"><span>Frontend version</span><b>0.7.0</b></div>
-            <div class="settings-about-row"><span>Environment</span><b>Preview</b></div>
-            <div class="settings-about-row"><span>Configuration</span><b>Local browser</b></div>
-          </section>
-        </aside>
-      </div>
-
-      <footer class="page-footer">
-        <span>RecallOps AI · Incident Response Agent</span>
-        <span>Workspace configuration <b>v0.7.0</b></span>
-      </footer>
+    <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="menuToggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace / <b>Settings</b></div></div><span id="modeLabel" class="environment-pill">Connecting</span></header>
+    <div class="page-content live-page" id="liveRoot" tabindex="-1" data-page="settings">
+      <section class="page-heading"><div><h1>Settings</h1><p id="pageDescription" class="subheading"></p></div></section>
+      <p id="liveNotice" role="status" aria-live="polite"></p><div id="liveContent"></div>
     </div>
   </main>
 </div>
-
-<div class="toast-region" id="toastRegion" aria-live="polite"></div>
 </body>
 </html>

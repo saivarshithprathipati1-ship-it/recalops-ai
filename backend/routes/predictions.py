@@ -4,6 +4,7 @@ import math
 from flask import Blueprint, jsonify, request, g, current_app
 
 from backend.models import Incident, Prediction
+from backend.ml.predict import redact_text
 
 
 predictions_bp = Blueprint(
@@ -74,6 +75,16 @@ def create_prediction(incident_id):
             return jsonify({
                 "error": "Incident not found"
             }), 404
+
+        for key, max_len in (("predicted_category", 100), ("predicted_severity", 20), ("model_name", 100)):
+            value = data.get(key)
+            if value is not None:
+                if not isinstance(value, str) or not value.strip() or len(value) > max_len:
+                    return jsonify({"error": f"Invalid {key}"}), 400
+                data[key] = redact_text(value.strip())
+        details = data.get("prediction_details")
+        if details is not None and not isinstance(details, dict):
+            return jsonify({"error": "prediction_details must be an object"}), 400
 
         confidence = data.get("confidence")
 

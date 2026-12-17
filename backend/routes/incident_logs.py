@@ -4,6 +4,7 @@ import uuid
 from flask import Blueprint, jsonify, request, g, current_app
 
 from backend.models import Incident, IncidentLog
+from backend.ml.predict import redact_text
 
 
 incident_logs_bp = Blueprint(
@@ -52,9 +53,15 @@ def create_incident_log(incident_id):
 
     log_message = data.get("log_message")
 
-    if not isinstance(log_message, str) or not log_message.strip():
+    if not isinstance(log_message, str) or not log_message.strip() or len(log_message) > 20000:
         return jsonify({"error": "Log message is required"}), 400
 
+    level = data.get("log_level", "INFO")
+    source = data.get("source")
+    if not isinstance(level, str) or level.upper() not in {"DEBUG","INFO","WARNING","WARN","ERROR","CRITICAL","FATAL"}:
+        return jsonify({"error": "Invalid log level"}), 400
+    if source is not None and (not isinstance(source, str) or len(source) > 100):
+        return jsonify({"error": "Invalid log source"}), 400
     session = g.db_session
 
     try:
@@ -65,9 +72,9 @@ def create_incident_log(incident_id):
 
         log = IncidentLog(
             incident_id=incident_uuid,
-            log_message=log_message.strip(),
-            log_level=data.get("log_level", "INFO"),
-            source=data.get("source")
+            log_message=redact_text(log_message.strip()),
+            log_level=level.upper(),
+            source=redact_text(source) if source is not None else None
         )
 
         session.add(log)

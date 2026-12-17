@@ -8,7 +8,7 @@ from sqlalchemy import (
     ForeignKey,
     text
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid as UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.database import Base
@@ -20,7 +20,7 @@ class Incident(Base):
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
         primary_key=True,
-        server_default=text("gen_random_uuid()")
+        default=uuid.uuid4
     )
 
     title: Mapped[str] = mapped_column(
@@ -64,13 +64,13 @@ class Incident(Base):
     created_at: Mapped[object | None] = mapped_column(
         DateTime(),
         nullable=True,
-        server_default=text("now()")
+        server_default=text("CURRENT_TIMESTAMP")
     )
 
     updated_at: Mapped[object | None] = mapped_column(
         DateTime(),
         nullable=True,
-        server_default=text("now()")
+        server_default=text("CURRENT_TIMESTAMP")
     )
 
     reporter: Mapped["User | None"] = relationship(

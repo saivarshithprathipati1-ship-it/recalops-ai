@@ -6,26 +6,23 @@
   <meta name="theme-color" content="#080d18">
   <meta name="description" content="RecallOps AI incident response command center">
   <title>RecallOps AI — Incident Command</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script src="js/config.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <link rel="stylesheet" href="css/live.css">
+  <script src="js/live.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#liveRoot">Skip to content</a>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="index.html" aria-label="RecallOps AI home">
       <span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3.5 31 11v14L18 32.5 5 25V11L18 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 22V14h5.4a3.1 3.1 0 0 1 0 6.2H11m5.4 0 5.1 3.8M22.5 14H26v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="brand-copy"><strong>RecallOps<span>AI</span></strong><small>INCIDENT INTELLIGENCE</small></span>
     </a>
-    <div class="workspace-switcher"><span class="workspace-avatar">P</span><span><b>Platform workspace</b><small>Production environment</small></span><span class="chevron">⌄</span></div>
+    <div class="workspace-switcher"><span class="workspace-avatar">P</span><span><b>Platform workspace</b><small>Local / cloud workspace</small></span><span class="chevron">⌄</span></div>
     <nav class="primary-nav" aria-label="Main navigation">
       <p class="nav-caption">OPERATIONS</p>
-      <a href="index.html" class="nav-item active"><span class="nav-icon">◫</span>Command center</a>
-      <a href="pages/incidents.html" class="nav-item"><span class="nav-icon">⊙</span>Incidents<span class="nav-count" id="navOpenCount">—</span></a>
+      <a href="index.html" class="nav-item active" aria-current="page"><span class="nav-icon">◫</span>Command center</a>
+      <a href="pages/incidents.html" class="nav-item"><span class="nav-icon">⊙</span>Incidents</a>
       <a href="pages/log-analyzer.html" class="nav-item"><span class="nav-icon">⌁</span>Log analyzer</a>
       <a href="pages/ai-workspace.html" class="nav-item"><span class="nav-icon">✳</span>AI investigation</a>
       <p class="nav-caption nav-gap">INTELLIGENCE</p>
@@ -35,64 +32,18 @@
       <a href="pages/settings.html" class="nav-item"><span class="nav-icon">⚙</span>Settings</a>
     </nav>
     <div class="sidebar-footer">
-      <div class="connection-row"><span class="pulse-dot"></span><span>API connection</span><b id="apiState">Checking</b></div>
-      <div class="user-card"><div class="user-avatar">SV</div><div><b>Workspace admin</b><small>Frontend preview</small></div><button class="icon-button" aria-label="User menu">···</button></div>
+      <div class="connection-row"><span class="pulse-dot"></span><span>API</span><b id="liveConnection">Checking</b></div>
+      <div class="user-card"><div class="user-avatar">SV</div><div><b>Workspace admin</b><small>Connected workspace</small></div><button class="icon-button" aria-label="User menu">···</button></div>
     </div>
   </aside>
 
   <main class="main-area">
-    <header class="topbar">
-      <div class="topbar-left"><button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace <span>/</span> <b>Command center</b></div></div>
-      <div class="topbar-actions"><div class="environment-pill"><span class="pulse-dot"></span> PRODUCTION</div><button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button><div class="topbar-divider"></div><div class="topbar-date" id="todayLabel">—</div></div>
-    </header>
-
-    <div class="page-content">
-      <section class="page-heading">
-        <div><div class="eyebrow"><span class="eyebrow-line"></span>OPERATIONS OVERVIEW</div><h1>Incident command center</h1><p class="subheading">A live view of service health, incident activity and operational intelligence.</p></div>
-        <div class="heading-actions"><button class="button button-secondary" id="refreshBtn"><span class="button-icon">↻</span> Refresh data</button><a class="button button-primary" href="pages/log-analyzer.html"><span class="button-icon">＋</span> Analyze logs</a></div>
-      </section>
-
-      <section class="system-banner">
-        <div class="system-banner-icon">⌁</div><div class="system-banner-copy"><strong>Incident response systems standing by</strong><span id="systemMessage">Connect the Flask API to load live operational data. Preview data is clearly labelled.</span></div><span class="banner-status" id="systemStatus">PREVIEW MODE</span>
-      </section>
-
-      <section class="metric-grid" aria-label="Incident metrics">
-        <article class="metric-card"><div class="metric-top"><span>Total incidents</span><span class="metric-icon blue">◫</span></div><div class="metric-value" id="totalIncidents">—</div><div class="metric-foot"><span class="metric-neutral">All recorded events</span><span class="metric-period">ALL TIME</span></div></article>
-        <article class="metric-card"><div class="metric-top"><span>Open incidents</span><span class="metric-icon red">!</span></div><div class="metric-value" id="openIncidents">—</div><div class="metric-foot"><span class="metric-neutral">Awaiting resolution</span><span class="metric-period">ACTIVE</span></div></article>
-        <article class="metric-card"><div class="metric-top"><span>Resolved incidents</span><span class="metric-icon green">✓</span></div><div class="metric-value" id="resolvedIncidents">—</div><div class="metric-foot"><span class="metric-positive">Verified outcomes</span><span class="metric-period">RESOLVED</span></div></article>
-        <article class="metric-card"><div class="metric-top"><span>Knowledge memories</span><span class="metric-icon violet">✳</span></div><div class="metric-value" id="memoryCount">—</div><div class="metric-foot"><span class="metric-neutral">Hindsight recall records</span><span class="metric-period">MEMORY</span></div></article>
-      </section>
-
-      <section class="overview-grid">
-        <article class="panel activity-panel">
-          <div class="panel-heading"><div><div class="panel-kicker">INCIDENT TELEMETRY</div><h2>Incident activity</h2><p>Incident volume across the last seven days</p></div><div class="select-wrap"><select id="activityRange" aria-label="Activity time range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option></select></div></div>
-          <div class="chart-legend"><span><i class="legend-dot legend-incidents"></i>Incidents</span><span><i class="legend-dot legend-resolved"></i>Resolved</span></div>
-          <div class="chart-frame"><canvas id="activityChart" aria-label="Incident activity chart" role="img"></canvas></div>
-        </article>
-        <article class="panel severity-panel">
-          <div class="panel-heading"><div><div class="panel-kicker">RISK DISTRIBUTION</div><h2>Severity breakdown</h2><p>Incidents grouped by priority</p></div><span class="live-tag"><i></i> CURRENT</span></div>
-          <div class="severity-content"><div class="donut-wrap"><canvas id="severityChart" role="img" aria-label="Severity distribution chart"></canvas><div class="donut-center"><strong id="severityTotal">—</strong><span>INCIDENTS</span></div></div><div class="severity-legend" id="severityLegend"></div></div>
-        </article>
-      </section>
-
-      <section class="lower-grid">
-        <article class="panel incidents-panel">
-          <div class="panel-heading panel-heading-wide"><div><div class="panel-kicker">LIVE OPERATIONS</div><h2>Recent incidents</h2><p>Investigate active events and review resolution status.</p></div><a href="pages/incidents.html" class="text-link">All incidents <span>↗</span></a></div>
-          <div class="table-tools"><label class="search-box"><span>⌕</span><input id="incidentSearch" type="search" placeholder="Search incident or service…" aria-label="Search incidents"></label><select id="severityFilter" aria-label="Filter by severity"><option value="all">All priorities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
-          <div class="table-scroll"><table><thead><tr><th>INCIDENT</th><th>SERVICE</th><th>PRIORITY</th><th>STATUS</th><th>UPDATED</th><th></th></tr></thead><tbody id="incidentRows"></tbody></table></div>
-          <div class="empty-state" id="emptyState" hidden>No incidents match your search.</div>
-          <div class="table-foot"><span id="tableSummary">Showing preview incidents</span><span class="data-origin" id="dataOrigin">DEMO DATA</span></div>
-        </article>
-
-        <aside class="insights-column">
-          <article class="panel ai-panel"><div class="panel-heading"><div><div class="panel-kicker">RECALL INTELLIGENCE</div><h2>AI insights</h2></div><span class="ai-spark">✳</span></div><div class="ai-insight-item"><span class="insight-marker marker-red">!</span><div><b>Recurring database pressure</b><p>Connection pool exhaustion appears in the sample incident history. Compare current pool usage with established limits.</p><span class="insight-meta">PATTERN OBSERVATION</span></div></div><div class="ai-insight-item"><span class="insight-marker marker-violet">◉</span><div><b>Historical context available</b><p>Hindsight memory can surface prior verified fixes when the memory service is connected.</p><span class="insight-meta">MEMORY WORKFLOW</span></div></div><a class="insight-link" href="pages/ai-workspace.html">Open AI investigation <span>→</span></a></article>
-          <article class="panel services-panel"><div class="panel-heading"><div><div class="panel-kicker">DEPENDENCY STATUS</div><h2>Service connections</h2></div></div><div class="service-row"><span class="service-symbol">API</span><div><b>Flask API</b><small>Application backend</small></div><span class="service-state state-unknown" id="flaskStatus">Unknown</span></div><div class="service-row"><span class="service-symbol">DB</span><div><b>PostgreSQL</b><small>Incident records</small></div><span class="service-state state-unknown">Not checked</span></div><div class="service-row"><span class="service-symbol">AI</span><div><b>AI & memory</b><small>Groq · Hindsight</small></div><span class="service-state state-unknown">Not checked</span></div><div class="service-note">Connection labels update when the backend exposes health and dependency status endpoints.</div></article>
-        </aside>
-      </section>
-      <footer class="page-footer"><span>RecallOps AI <span class="footer-separator">·</span> Incident Response Agent</span><span>Frontend foundation <b>v0.1.0</b></span></footer>
+    <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="menuToggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace / <b>Command center</b></div></div><span id="modeLabel" class="environment-pill">Connecting</span></header>
+    <div class="page-content live-page" id="liveRoot" tabindex="-1" data-page="index">
+      <section class="page-heading"><div><h1>Command center</h1><p id="pageDescription" class="subheading"></p></div></section>
+      <p id="liveNotice" role="status" aria-live="polite"></p><div id="liveContent"></div>
     </div>
   </main>
 </div>
-<div class="toast-region" id="toastRegion" aria-live="polite"></div>
 </body>
 </html>

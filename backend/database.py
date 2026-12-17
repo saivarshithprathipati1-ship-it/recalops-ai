@@ -1,75 +1,57 @@
-
+"""Portable database setup. Demo is local; cloud is explicitly requested."""
 import os
-
-from dotenv import load_dotenv
-from sqlalchemy import create_engine, URL, text
+from pathlib import Path
+from dotenv import load_dotenv, dotenv_values
+from sqlalchemy import create_engine, URL, text, event
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-# Load environment variables from the project root
-load_dotenv()
+ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT / ".env")
+MODE = os.getenv("RECALLOPS_MODE", "demo").lower().strip()
+if MODE not in {"demo", "cloud"}:
+    raise RuntimeError("RECALLOPS_MODE must be demo or cloud.")
 
-# Read Supabase credentials from .env
-HOST = os.getenv("HOST")
-PORT = os.getenv("PORT")
-DATABASE = os.getenv("DATABASE")
-USER = os.getenv("USER")
-PASSWORD = os.getenv("PASSWORD")
+if MODE == "cloud":
+    # DB_* avoids collision with operating-system USER.
+    file_values = dotenv_values(ROOT / ".env")
+    def setting(name):
+        return os.getenv("DB_" + name) or file_values.get(name) or os.getenv(name)
+    settings = {name: setting(name) for name in ("HOST", "PORT", "DATABASE", "USER", "PASSWORD")}
+    if not all(settings.values()):
+        raise RuntimeError("Cloud mode requires DB_HOST, DB_PORT, DB_DATABASE, DB_USER and DB_PASSWORD in .env.")
+    database_url = URL.create("postgresql+psycopg", username=settings["USER"],
+        password=settings["PASSWORD"], host=settings["HOST"], port=int(settings["PORT"]),
+        database=settings["DATABASE"], query={"sslmode": "require", "connect_timeout": "10"})
+    engine = create_engine(database_url, pool_pre_ping=True)
+else:
+    db_path = Path(os.getenv("RECALLOPS_LOCAL_DB", str(ROOT / "data" / "recallops.db"))).resolve()
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    engine = create_engine(URL.create("sqlite", database=str(db_path)),
+                           connect_args={"timeout": 30})
+    @event.listens_for(engine, "connect")
+    def set_sqlite_options(connection, _):
+        cursor = connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.close()
 
-# Check whether all credentials are available
-if not all([HOST, PORT, DATABASE, USER, PASSWORD]):
-    raise RuntimeError(
-        "Missing database credentials. Check your root .env file."
-    )
+SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
-# Create PostgreSQL connection URL
-database_url = URL.create(
-    drivername="postgresql+psycopg",
-    username=USER,
-    password=PASSWORD,
-    host=HOST,
-    port=int(PORT),
-    database=DATABASE,
-    query={"sslmode": "require"}
-)
-
-# Create SQLAlchemy engine
-engine = create_engine(
-    database_url,
-    pool_pre_ping=True,
-    echo=False
-)
-
-# Create database sessions
-SessionLocal = sessionmaker(
-    bind=engine,
-    autoflush=False,
-    autocommit=False
-)
-
-# Base class for SQLAlchemy models
 class Base(DeclarativeBase):
     pass
 
+def initialize_database():
+    # Creates missing tables only; does not drop or replace existing cloud data.
+    from backend import models
+    Base.metadata.create_all(engine)
 
-# Test Supabase database connection
 def test_database_connection():
-    try:
-        with engine.connect() as connection:
-            result = connection.execute(
-                text("SELECT current_database(), NOW()")
-            )
-
-            database, server_time = result.fetchone()
-
-            print("Database connected successfully!")
-            print("Database:", database)
-            print("Server time:", server_time)
-
-    except Exception as error:
-        print("Database connection failed!")
-        print("Error:", error)
-        raise
-
+    with engine.connect() as connection:
+        connection.execute(text("SELECT 1"))
+    print(f"Database connected successfully! ({MODE})")
 
 if __name__ == "__main__":
+    # Running as a module creates a second module object; use canonical import.
+    from backend.database import initialize_database, test_database_connection
+    initialize_database()
     test_database_connection()

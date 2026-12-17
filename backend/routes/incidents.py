@@ -1,10 +1,12 @@
 
 import uuid
 
-from flask import Blueprint, jsonify, request, g
+from flask import Blueprint, jsonify, request, g, current_app
 from sqlalchemy.exc import IntegrityError
 
 from backend.models import Incident
+from backend.ml.predict import redact_text
+from datetime import datetime, timezone
 
 
 incidents_bp = Blueprint(
@@ -47,6 +49,24 @@ def parse_uuid(value):
         return None
 
 
+def validate_incident_fields(data):
+    limits = {"title": 255, "description": 20000, "category": 100, "service_name": 150}
+    for field, limit in limits.items():
+        if field not in data:
+            continue
+        value = data[field]
+        if value is None and field in {"category", "service_name"}:
+            continue
+        if not isinstance(value, str) or len(value.strip()) > limit or (field in {"title", "description"} and not value.strip()):
+            raise ValueError(f"Invalid {field}; maximum {limit} characters.")
+        data[field] = redact_text(value.strip())
+    for field, allowed in {"severity": {"low","medium","high","critical"}, "status":{"open","investigating","resolved","closed"}}.items():
+        if field in data:
+            value = data[field]
+            if not isinstance(value, str) or value.lower() not in allowed:
+                raise ValueError(f"Invalid {field}. Choose from {', '.join(sorted(allowed))}.")
+            data[field] = value.lower()
+
 # CREATE INCIDENT
 @incidents_bp.route("/", methods=["POST"])
 def create_incident():
@@ -54,6 +74,11 @@ def create_incident():
 
     if not isinstance(data, dict):
         return jsonify({"error": "A valid JSON object is required"}), 400
+
+    try:
+        validate_incident_fields(data)
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
 
     title = data.get("title")
     description = data.get("description")
@@ -103,7 +128,7 @@ def create_incident():
 
     except Exception:
         session.rollback()
-        incidents_bp.logger.exception("Incident creation failed")
+        current_app.logger.exception("Incident creation failed")
 
         return jsonify({
             "error": "Failed to create incident"
@@ -131,7 +156,7 @@ def get_all_incidents():
         }), 200
 
     except Exception:
-        incidents_bp.logger.exception("Fetching incidents failed")
+        current_app.logger.exception("Fetching incidents failed")
 
         return jsonify({
             "error": "Failed to retrieve incidents"
@@ -157,7 +182,7 @@ def get_incident(incident_id):
         }), 200
 
     except Exception:
-        incidents_bp.logger.exception("Fetching incident failed")
+        current_app.logger.exception("Fetching incident failed")
 
         return jsonify({
             "error": "Failed to retrieve incident"
@@ -176,6 +201,11 @@ def update_incident(incident_id):
 
     if not isinstance(data, dict):
         return jsonify({"error": "A valid JSON object is required"}), 400
+
+    try:
+        validate_incident_fields(data)
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
 
     allowed_fields = [
         "title",
@@ -222,6 +252,7 @@ def update_incident(incident_id):
 
             setattr(incident, field, value)
 
+        incident.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
         session.commit()
         session.refresh(incident)
 
@@ -239,7 +270,7 @@ def update_incident(incident_id):
 
     except Exception:
         session.rollback()
-        incidents_bp.logger.exception("Incident update failed")
+        current_app.logger.exception("Incident update failed")
 
         return jsonify({
             "error": "Failed to update incident"
@@ -271,7 +302,7 @@ def delete_incident(incident_id):
 
     except Exception:
         session.rollback()
-        incidents_bp.logger.exception("Incident deletion failed")
+        current_app.logger.exception("Incident deletion failed")
 
         return jsonify({
             "error": "Failed to delete incident. It may have related records."

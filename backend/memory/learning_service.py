@@ -5,7 +5,8 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
-from backend.database import SessionLocal
+from backend.database import SessionLocal, engine
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from backend.models import LearningRecord
 from backend.memory.feedback import submit_feedback
 
@@ -20,6 +21,28 @@ class LearningInProgress(Exception):
 
 class LearningUnavailable(Exception):
     pass
+
+
+def reconcile_learning(resolution_id, external_write_status):
+    """Reconcile interrupted learning only with an explicit write outcome."""
+    if external_write_status not in {"stored", "not_stored"}:
+        raise ValueError("External write status must be stored or not_stored")
+    resolution_uuid = uuid.UUID(str(resolution_id))
+    with SessionLocal.begin() as session:
+        record = session.execute(
+            select(LearningRecord)
+            .where(LearningRecord.resolution_id == resolution_uuid)
+            .with_for_update()
+        ).scalar_one_or_none()
+        if record is None:
+            raise LearningUnavailable("Learning record not found")
+        if external_write_status == "stored":
+            record.status = "completed"
+            return {"status": "completed", "retry_allowed": False}
+        if record.status == "failed":
+            record.status = "pending"
+            return {"status": "pending", "retry_allowed": True}
+        return {"status": record.status, "retry_allowed": False}
 
 
 def generate_payload_hash(payload):
@@ -76,7 +99,7 @@ def process_learning(
     with SessionLocal.begin() as session:
 
         statement = (
-            insert(LearningRecord)
+            (sqlite_insert if engine.dialect.name == "sqlite" else insert)(LearningRecord)
             .values(
                 resolution_id=resolution_uuid,
                 document_id=document_id,

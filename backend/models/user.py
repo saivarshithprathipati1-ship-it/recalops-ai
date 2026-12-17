@@ -2,7 +2,7 @@
 import uuid
 
 from sqlalchemy import String, DateTime, text
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid as UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.database import Base
@@ -35,7 +35,7 @@ class User(Base):
     created_at: Mapped[object | None] = mapped_column(
         DateTime(),
         nullable=True,
-        server_default=text("now()")
+        server_default=text("CURRENT_TIMESTAMP")
     )
 
     reported_incidents: Mapped[list["Incident"]] = relationship(

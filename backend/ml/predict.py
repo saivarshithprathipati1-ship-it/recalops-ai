@@ -38,6 +38,9 @@ def redact_text(value):
         "GROQ_API_KEY",
         "HINDSIGHT_API_KEY",
         "PASSWORD",
+        "DB_PASSWORD",
+        "TELEMETRY_AUTH_TOKEN",
+        "FEEDBACK_VERIFICATION_TOKEN",
         "DATABASE_URL",
         "SECRET_KEY"
     ]:
@@ -52,7 +55,7 @@ def redact_text(value):
             )
 
     text = re.sub(
-        r"\b(?:gsk_|hsk_)[A-Za-z0-9_-]+",
+        r"\b(?:gsk_|hsk_|sb_secret_|sb_publishable_)[A-Za-z0-9_-]+",
         "[REDACTED_API_KEY]",
         text
     )
@@ -584,6 +587,8 @@ def analyze_system(
         "automatic_resolution": False,
 
         "ml_data_source": "synthetic_training_data",
+        "ai_provider": "local_rules" if os.getenv("RECALLOPS_MODE", "demo") == "demo" else "groq",
+        "memory_provider": "local_demo" if os.getenv("RECALLOPS_MODE", "demo") == "demo" else "hindsight",
 
         "processing_time_seconds": round(
             perf_counter() - start,

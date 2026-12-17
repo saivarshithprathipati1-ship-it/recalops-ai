@@ -7,21 +7,20 @@
   <meta name="theme-color" content="#080d18">
   <title>ML Observability | RecallOps AI</title>
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/pages.css">
-  <script src="../js/config.js" defer></script>
-  <script src="../js/pages.js" defer></script>
-  <script src="../js/ml-analytics.js" defer></script>
+  <link rel="stylesheet" href="../css/live.css">
+  <script src="../js/live.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#liveRoot">Skip to content</a>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="../index.html">
-      <span class="brand-mark">R</span>
+      <span class="brand-mark" aria-hidden="true">R</span>
       <span class="brand-copy"><strong>RecallOps<span>AI</span></strong><small>INCIDENT INTELLIGENCE</small></span>
     </a>
     <div class="workspace-switcher">
       <span class="workspace-avatar">P</span>
-      <span><b>Platform workspace</b><small>Production environment</small></span>
+      <span><b>Platform workspace</b><small>Local / cloud workspace</small></span>
       <span class="chevron">⌄</span>
     </div>
     <nav class="primary-nav">
@@ -32,242 +31,26 @@
       <a href="ai-workspace.html" class="nav-item"><span class="nav-icon">✳</span>AI investigation</a>
       <p class="nav-caption nav-gap">INTELLIGENCE</p>
       <a href="memory-explorer.html" class="nav-item"><span class="nav-icon">◉</span>Hindsight memory</a>
-      <a href="ml-analytics.html" class="nav-item active"><span class="nav-icon">⌗</span>ML observability</a>
+      <a href="ml-analytics.html" class="nav-item active" aria-current="page"><span class="nav-icon">⌗</span>ML observability</a>
       <p class="nav-caption nav-gap">CONFIGURATION</p>
       <a href="settings.html" class="nav-item"><span class="nav-icon">⚙</span>Settings</a>
     </nav>
     <div class="sidebar-footer">
-      <div class="connection-row"><span class="pulse-dot"></span><span>API connection</span><b>Preview</b></div>
+      <div class="connection-row"><span class="pulse-dot"></span><span>API</span><b id="liveConnection">Checking</b></div>
       <div class="user-card">
         <div class="user-avatar">SV</div>
-        <div><b>Workspace admin</b><small>Frontend preview</small></div>
+        <div><b>Workspace admin</b><small>Connected workspace</small></div>
       </div>
     </div>
   </aside>
 
   <main class="main-area">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
-        <div class="breadcrumb">Workspace <span>/</span> <b>ML observability</b></div>
-      </div>
-      <div class="topbar-actions">
-        <div class="environment-pill"><span class="pulse-dot"></span> PRODUCTION</div>
-        <span class="ml-demo-tag">DEMO DATA</span>
-      </div>
-    </header>
-
-    <div class="page-content ml-page">
-      <section class="page-heading">
-        <div>
-          <div class="eyebrow"><span class="eyebrow-line"></span>MACHINE LEARNING INTELLIGENCE</div>
-          <h1>ML observability</h1>
-          <p class="subheading">Monitor model quality, anomaly signals, prediction behavior and operational performance.</p>
-        </div>
-        <div class="heading-actions">
-          <button class="button button-secondary" id="refreshMl" type="button">↻ Refresh metrics</button>
-          <button class="button button-primary" id="exportMl" type="button">↓ Export report</button>
-        </div>
-      </section>
-
-      <section class="ml-banner">
-        <span class="ml-banner-icon">⌗</span>
-        <div>
-          <b>Model monitoring preview</b>
-          <p>Sample model metrics are displayed for frontend testing. Live performance requires connected ML services.</p>
-        </div>
-        <span class="ml-preview-label">LOCAL PREVIEW</span>
-      </section>
-
-      <section class="ml-model-toolbar panel">
-        <div>
-          <label for="modelSelect">ACTIVE MODEL</label>
-          <select id="modelSelect">
-            <option value="classifier">Incident classification model</option>
-            <option value="severity">Severity prediction model</option>
-            <option value="anomaly">Anomaly detection model</option>
-          </select>
-        </div>
-        <div>
-          <label for="timeRange">TIME WINDOW</label>
-          <select id="timeRange">
-            <option value="24h">Last 24 hours</option>
-            <option value="7d" selected>Last 7 days</option>
-            <option value="30d">Last 30 days</option>
-          </select>
-        </div>
-        <div class="ml-model-status">
-          <span class="ml-status-dot"></span>
-          <div><b id="modelStatus">Model operational</b><small id="modelVersion">Version v2.4.1 · Demo</small></div>
-        </div>
-      </section>
-
-      <section class="ml-metrics-grid">
-        <article class="panel ml-metric-card">
-          <div class="ml-metric-top"><span>Prediction accuracy</span><i>◎</i></div>
-          <strong id="metricAccuracy">94.8%</strong>
-          <small class="ml-positive">+1.8% <span>vs previous period</span></small>
-          <div class="ml-mini-track"><i style="width:94.8%"></i></div>
-        </article>
-        <article class="panel ml-metric-card">
-          <div class="ml-metric-top"><span>Precision</span><i>⌖</i></div>
-          <strong id="metricPrecision">92.3%</strong>
-          <small class="ml-positive">+0.9% <span>vs previous period</span></small>
-          <div class="ml-mini-track"><i style="width:92.3%"></i></div>
-        </article>
-        <article class="panel ml-metric-card">
-          <div class="ml-metric-top"><span>Recall</span><i>↗</i></div>
-          <strong id="metricRecall">91.6%</strong>
-          <small class="ml-positive">+1.2% <span>vs previous period</span></small>
-          <div class="ml-mini-track"><i style="width:91.6%"></i></div>
-        </article>
-        <article class="panel ml-metric-card">
-          <div class="ml-metric-top"><span>F1 score</span><i>◈</i></div>
-          <strong id="metricF1">91.9%</strong>
-          <small class="ml-positive">+1.1% <span>vs previous period</span></small>
-          <div class="ml-mini-track"><i style="width:91.9%"></i></div>
-        </article>
-      </section>
-
-      <section class="ml-main-grid">
-        <article class="panel ml-chart-panel">
-          <div class="ml-panel-heading">
-            <div>
-              <div class="panel-kicker">MODEL PERFORMANCE</div>
-              <h2>Accuracy trend</h2>
-              <p>Illustrative model quality over the selected period.</p>
-            </div>
-            <span class="ml-chart-legend"><i></i> Accuracy</span>
-          </div>
-          <div class="ml-chart-wrap">
-            <svg id="accuracyChart" viewBox="0 0 700 245" role="img" aria-label="Model accuracy trend chart"></svg>
-          </div>
-          <div class="ml-chart-foot"><span>Model evaluation</span><span id="accuracyRangeLabel">Last 7 days</span></div>
-        </article>
-
-        <article class="panel ml-chart-panel">
-          <div class="ml-panel-heading">
-            <div>
-              <div class="panel-kicker">PREDICTION DISTRIBUTION</div>
-              <h2>Severity classification</h2>
-              <p>Sample distribution of predicted incident severity.</p>
-            </div>
-          </div>
-          <div class="ml-severity-chart">
-            <div class="ml-donut" id="severityDonut"><div><strong id="predictionTotal">1,284</strong><small>PREDICTIONS</small></div></div>
-            <div class="ml-severity-legend">
-              <div><i class="critical"></i><span>Critical</span><b id="criticalCount">128</b></div>
-              <div><i class="high"></i><span>High</span><b id="highCount">321</b></div>
-              <div><i class="medium"></i><span>Medium</span><b id="mediumCount">513</b></div>
-              <div><i class="low"></i><span>Low</span><b id="lowCount">322</b></div>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section class="ml-main-grid">
-        <article class="panel ml-chart-panel">
-          <div class="ml-panel-heading">
-            <div>
-              <div class="panel-kicker">ANOMALY DETECTION</div>
-              <h2>Anomaly signals</h2>
-              <p>Sample Isolation Forest monitoring activity.</p>
-            </div>
-            <span class="ml-anomaly-badge">MONITORING</span>
-          </div>
-          <div class="ml-anomaly-stats">
-            <div><small>Signals detected</small><strong id="anomalySignals">36</strong></div>
-            <div><small>Flagged events</small><strong id="flaggedEvents">12</strong></div>
-            <div><small>Detection rate</small><strong id="detectionRate">3.2%</strong></div>
-          </div>
-          <div class="ml-bar-chart" id="anomalyChart" aria-label="Anomaly detection chart"></div>
-          <div class="ml-chart-foot"><span>Detection activity</span><span>Sample data</span></div>
-        </article>
-
-        <article class="panel ml-chart-panel">
-          <div class="ml-panel-heading">
-            <div>
-              <div class="panel-kicker">MODEL DRIFT</div>
-              <h2>Data drift monitoring</h2>
-              <p>Illustrative distribution-change indicators.</p>
-            </div>
-            <span id="driftStatus" class="ml-drift-badge">LOW DRIFT</span>
-          </div>
-          <div class="ml-drift-score">
-            <div><strong id="driftScore">0.08</strong><small>DRIFT SCORE</small></div>
-            <div class="ml-drift-meter"><i id="driftMeter"></i></div>
-          </div>
-          <div class="ml-drift-list">
-            <div><span>Input feature distribution</span><b class="ml-good">Stable</b></div>
-            <div><span>Prediction distribution</span><b class="ml-good">Stable</b></div>
-            <div><span>Model confidence</span><b class="ml-warning">Monitor</b></div>
-          </div>
-          <p class="ml-small-note">A real drift assessment needs reference data and current production observations.</p>
-        </article>
-      </section>
-
-      <section class="ml-main-grid">
-        <article class="panel ml-chart-panel">
-          <div class="ml-panel-heading">
-            <div>
-              <div class="panel-kicker">INFERENCE PERFORMANCE</div>
-              <h2>Latency and throughput</h2>
-              <p>Illustrative model-serving performance.</p>
-            </div>
-          </div>
-          <div class="ml-inference-metrics">
-            <div><small>Average latency</small><strong id="avgLatency">128 ms</strong></div>
-            <div><small>95th percentile</small><strong id="p95Latency">246 ms</strong></div>
-            <div><small>Requests / minute</small><strong id="throughput">184</strong></div>
-          </div>
-          <div id="latencyChart" class="ml-latency-chart"></div>
-        </article>
-
-        <article class="panel ml-chart-panel">
-          <div class="ml-panel-heading">
-            <div>
-              <div class="panel-kicker">MODEL HEALTH</div>
-              <h2>Operational checks</h2>
-              <p>Sample model readiness indicators.</p>
-            </div>
-            <span class="ml-health-tag">4 / 4 CHECKS</span>
-          </div>
-          <div class="ml-health-list">
-            <div><span><i class="health-good"></i>Model availability</span><b>Operational</b></div>
-            <div><span><i class="health-good"></i>Inference endpoint</span><b>Operational</b></div>
-            <div><span><i class="health-good"></i>Input validation</span><b>Passed</b></div>
-            <div><span><i class="health-warning"></i>Drift monitoring</span><b>Observe</b></div>
-          </div>
-          <div class="ml-health-footer">No live infrastructure checks are being performed.</div>
-        </article>
-      </section>
-
-      <section class="panel ml-evaluation-panel">
-        <div class="ml-panel-heading">
-          <div>
-            <div class="panel-kicker">MODEL REGISTRY</div>
-            <h2>Model evaluation history</h2>
-            <p>Compare sample versions and their evaluation metrics.</p>
-          </div>
-          <span class="ml-chart-legend"><i></i> DEMO RECORDS</span>
-        </div>
-        <div class="ml-table-scroll">
-          <table class="ml-table">
-            <thead>
-              <tr><th>MODEL VERSION</th><th>MODEL TYPE</th><th>ACCURACY</th><th>PRECISION</th><th>RECALL</th><th>F1 SCORE</th><th>STATUS</th></tr>
-            </thead>
-            <tbody id="modelHistoryBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <footer class="page-footer">
-        <span>RecallOps AI · Incident Response Agent</span>
-        <span>ML observability <b>v0.6.0</b></span>
-      </footer>
+    <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="menuToggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace / <b>ML observability</b></div></div><span id="modeLabel" class="environment-pill">Connecting</span></header>
+    <div class="page-content live-page" id="liveRoot" tabindex="-1" data-page="ml-analytics">
+      <section class="page-heading"><div><h1>ML observability</h1><p id="pageDescription" class="subheading"></p></div></section>
+      <p id="liveNotice" role="status" aria-live="polite"></p><div id="liveContent"></div>
     </div>
   </main>
 </div>
-<div class="toast-region" id="toastRegion" aria-live="polite"></div>
 </body>
 </html>

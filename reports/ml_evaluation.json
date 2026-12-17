@@ -1,0 +1,346 @@
+{
+    "project": "RecallOPS AI",
+    "generated_at": "2026-12-17T15:32:28.913999+00:00",
+    "scikit_learn_version": "1.9.1",
+    "data_source": "synthetic",
+    "evaluation_method": "Reconstructed original held-out test splits",
+    "production_validated": false,
+    "models": {
+        "incident_classifier": {
+            "test_records": 1000,
+            "accuracy": 100.0,
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1_score": 100.0,
+            "averaging_method": "macro",
+            "labels": [
+                "Application Failure",
+                "CPU Overload",
+                "Database Failure",
+                "Disk Failure",
+                "Memory Leak",
+                "Network Failure",
+                "Normal"
+            ],
+            "confusion_matrix": [
+                [
+                    103,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    93,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    103,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    105,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0,
+                    95,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    108,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    393
+                ]
+            ],
+            "classification_report": {
+                "Application Failure": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 103.0
+                },
+                "CPU Overload": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 93.0
+                },
+                "Database Failure": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 103.0
+                },
+                "Disk Failure": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 105.0
+                },
+                "Memory Leak": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 95.0
+                },
+                "Network Failure": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 108.0
+                },
+                "Normal": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 393.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1000.0
+                },
+                "weighted avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1000.0
+                }
+            }
+        },
+        "anomaly_detector": {
+            "test_records": 1000,
+            "accuracy": 84.8,
+            "precision": 85.05,
+            "recall": 90.94,
+            "f1_score": 87.9,
+            "averaging_method": "binary",
+            "labels": [
+                "0",
+                "1"
+            ],
+            "confusion_matrix": [
+                [
+                    296,
+                    97
+                ],
+                [
+                    55,
+                    552
+                ]
+            ],
+            "classification_report": {
+                "0": {
+                    "precision": 0.8433048433048433,
+                    "recall": 0.7531806615776081,
+                    "f1-score": 0.7956989247311828,
+                    "support": 393.0
+                },
+                "1": {
+                    "precision": 0.8505392912172574,
+                    "recall": 0.9093904448105437,
+                    "f1-score": 0.8789808917197452,
+                    "support": 607.0
+                },
+                "accuracy": 0.848,
+                "macro avg": {
+                    "precision": 0.8469220672610503,
+                    "recall": 0.8312855531940759,
+                    "f1-score": 0.837339908225464,
+                    "support": 1000.0
+                },
+                "weighted avg": {
+                    "precision": 0.8476961531876787,
+                    "recall": 0.848,
+                    "f1-score": 0.8462510786932402,
+                    "support": 1000.0
+                }
+            }
+        },
+        "severity_predictor": {
+            "test_records": 1000,
+            "accuracy": 100.0,
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1_score": 100.0,
+            "averaging_method": "macro",
+            "labels": [
+                "Critical",
+                "High",
+                "Low",
+                "Medium"
+            ],
+            "confusion_matrix": [
+                [
+                    196,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    361,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    393,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    50
+                ]
+            ],
+            "classification_report": {
+                "Critical": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 196.0
+                },
+                "High": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 361.0
+                },
+                "Low": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 393.0
+                },
+                "Medium": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 50.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1000.0
+                },
+                "weighted avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1000.0
+                }
+            },
+            "feature_importance": {
+                "cpu_usage": 0.088016,
+                "memory_usage": 0.072438,
+                "disk_usage": 0.094249,
+                "network_latency": 0.048454,
+                "error_rate": 0.28825,
+                "response_time": 0.376726,
+                "active_connections": 0.02025,
+                "request_count": 0.011617
+            }
+        },
+        "failure_predictor": {
+            "test_records": 3876,
+            "accuracy": 99.51,
+            "precision": 97.55,
+            "recall": 96.67,
+            "f1_score": 97.11,
+            "averaging_method": "binary",
+            "labels": [
+                "0",
+                "1"
+            ],
+            "confusion_matrix": [
+                [
+                    3538,
+                    8
+                ],
+                [
+                    11,
+                    319
+                ]
+            ],
+            "classification_report": {
+                "0": {
+                    "precision": 0.9969005353620738,
+                    "recall": 0.9977439368302312,
+                    "f1-score": 0.9973220577871741,
+                    "support": 3546.0
+                },
+                "1": {
+                    "precision": 0.9755351681957186,
+                    "recall": 0.9666666666666667,
+                    "f1-score": 0.9710806697108066,
+                    "support": 330.0
+                },
+                "accuracy": 0.9950980392156863,
+                "macro avg": {
+                    "precision": 0.9862178517788962,
+                    "recall": 0.9822053017484489,
+                    "f1-score": 0.9842013637489904,
+                    "support": 3876.0
+                },
+                "weighted avg": {
+                    "precision": 0.9950815025537928,
+                    "recall": 0.9950980392156863,
+                    "f1-score": 0.9950878838797436,
+                    "support": 3876.0
+                }
+            },
+            "prediction_horizon_minutes": 15,
+            "decision_threshold": 0.6,
+            "roc_auc": 0.9997,
+            "average_precision": 0.9967
+        }
+    },
+    "model_fingerprints": {
+        "anomaly_detector.joblib": "69b90e993d9f7021d826a034bc514469573c6e540fe2af7fb358d8a86988b55c",
+        "failure_predictor.joblib": "945738d0663f1058402d873896342268906ecef7197e00d75b82a0efcc5673ca",
+        "incident_classifier.joblib": "2d7132d594bdef2440bf7b8fe9474c5daa63fbc7eb2a78832c03d78472b7ef6c",
+        "severity_predictor.joblib": "2f7ac7bc467e59311daa44ac3e76f09b31220cd479cb169f5c0d0b2671b467a7"
+    }
+}

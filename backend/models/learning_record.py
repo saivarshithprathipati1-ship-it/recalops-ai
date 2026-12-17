@@ -11,7 +11,8 @@ from sqlalchemy import (
     func
 )
 
-from sqlalchemy.dialects.postgresql import UUID, JSONB
+from sqlalchemy import Uuid as UUID, JSON
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.database import Base
@@ -33,7 +34,7 @@ class LearningRecord(Base):
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
         primary_key=True,
-        server_default=text("gen_random_uuid()")
+        default=uuid.uuid4
     )
 
     # One learning record per resolution
@@ -75,7 +76,7 @@ class LearningRecord(Base):
 
     # Store the completed feedback response
     feedback_result: Mapped[dict | None] = mapped_column(
-        JSONB,
+        JSON().with_variant(JSONB, "postgresql"),
         nullable=True
     )
 
