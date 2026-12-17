@@ -1,4 +1,4 @@
-
+﻿
 (() => {
   "use strict";
 
@@ -497,7 +497,7 @@
     if (!visible.length) {
       stream.innerHTML = `
         <div class="stream-empty">
-          <span>⌁</span>
+          <span>âŒ</span>
           <b>No matching entries</b>
           <p>Try changing your search or filters.</p>
         </div>
@@ -661,7 +661,7 @@
 
       setText(
         "fileDetails",
-        `${(file.size / 1024).toFixed(1)} KB · Loaded locally`
+        `${(file.size / 1024).toFixed(1)} KB Â· Loaded locally`
       );
 
       const fileMeta = $("fileMeta");
@@ -724,64 +724,54 @@
   // 13. BACKEND ANALYSIS RESULTS
   // ==========================================
 
-  function renderAnalysis(result) {
+  function renderAnalysis(response) {
     const target = $("analysisFields");
-
     if (!target) return;
 
+    const result = response?.analysis || response?.prediction || response || {};
+    const prediction = response?.prediction || {};
+    const analysis = response?.analysis || {};
+
     const fields = [
-      ["Incident", result.incident_title || result.title],
-      ["Category", result.category],
-      ["Severity", result.severity],
-      ["Summary", result.summary],
-      [
-        "Probable root cause",
-        result.probable_root_cause || result.root_cause
-      ],
-      [
-        "Recommended action",
-        result.recommended_action || result.recommendation
-      ]
+      ["Incident", result.incident_title || result.title || response?.incident_title],
+      ["Category", result.category || prediction.category],
+      ["Severity", result.severity || prediction.severity],
+      ["Summary", result.summary || analysis.summary],
+      ["Probable root cause", result.probable_root_cause || result.root_cause || analysis.probable_root_cause || analysis.root_cause],
+      ["Recommended action", result.recommended_action || result.recommendation || analysis.recommended_action || analysis.recommendation],
+      ["Confidence", prediction.confidence ?? result.confidence],
+      ["Prediction", prediction.prediction || prediction.label]
     ].filter(([, value]) =>
-      value !== undefined &&
-      value !== null &&
-      String(value).trim()
+      value !== undefined && value !== null && String(value).trim()
     );
 
     target.innerHTML = "";
 
     if (!fields.length) {
-      target.textContent =
-        "The API responded, but no recognized result fields were returned.";
-
+      const card = document.createElement("pre");
+      card.className = "analysis-field";
+      card.textContent = JSON.stringify(response, null, 2);
+      target.appendChild(card);
     } else {
       fields.forEach(([label, value]) => {
         const card = document.createElement("article");
-
         card.className = "analysis-field";
 
         const heading = document.createElement("small");
         heading.textContent = label;
 
         const content = document.createElement("p");
-
-        content.textContent =
-          typeof value === "string"
-            ? value
-            : JSON.stringify(value, null, 2);
+        content.textContent = typeof value === "string"
+          ? value
+          : JSON.stringify(value, null, 2);
 
         card.append(heading, content);
-
         target.appendChild(card);
       });
     }
 
     const placeholder = $("analysisPlaceholder");
-
-    if (placeholder) {
-      placeholder.hidden = true;
-    }
-
+    if (placeholder) placeholder.hidden = true;
     target.hidden = false;
   }
 
@@ -789,10 +779,48 @@
   // 14. FLASK API INTEGRATION
   // ==========================================
 
+
+  async function loadIncidentOptions() {
+    const select = $("logIncidentSelect");
+    if (!select) return;
+
+    const previousValue = select.value;
+    select.innerHTML = '<option value="">Loading incidents...</option>';
+
+    try {
+      const data = await window.RecallOpsAPI.get("/api/incidents/");
+      const incidents = Array.isArray(data.incidents) ? data.incidents : [];
+
+      select.innerHTML = '<option value="">Choose an incident...</option>';
+
+      incidents.forEach(incident => {
+        const option = document.createElement("option");
+        option.value = incident.id;
+        option.textContent =
+          `${incident.title || "Untitled incident"} (${incident.severity || "medium"})`;
+        select.appendChild(option);
+      });
+
+      if (!incidents.length) {
+        select.innerHTML = '<option value="">No incidents available</option>';
+      } else if (
+        previousValue &&
+        incidents.some(item => String(item.id) === previousValue)
+      ) {
+        select.value = previousValue;
+      }
+    } catch (error) {
+      select.innerHTML = '<option value="">Unable to load incidents</option>';
+      console.error("Incident loading failed:", error);
+      setText("analysisHint", `Incident list unavailable: ${error.message}`);
+    }
+  }
   async function runAnalysis() {
     const input = $("logInput");
-
     const logs = input?.value.trim();
+    const incidentId = $("logIncidentSelect")?.value;
+    const button = $("runAnalysis");
+    const hint = $("analysisHint");
 
     if (!logs) {
       notify("Add or upload log content before analysis.");
@@ -800,101 +828,55 @@
       return;
     }
 
-    const button = $("runAnalysis");
-    const hint = $("analysisHint");
+    if (!incidentId) {
+      notify("Choose an incident before running analysis.");
+      $("logIncidentSelect")?.focus();
+      return;
+    }
 
-    const base = (
-      window.RECALLOPS_CONFIG?.API_BASE_URL || ""
-    ).replace(/\/$/, "");
-
-    if (!base) {
-      setText(
-        "analysisHint",
-        "API base URL is not configured. Check js/config.js."
-      );
-
-      notify("Configure the Flask API URL first.");
+    if (!window.RecallOpsAPI) {
+      notify("API configuration unavailable. Check js/config.js.");
       return;
     }
 
     if (button) {
       button.disabled = true;
       button.classList.add("is-loading");
-
       button.innerHTML =
-        '<span class="loading-spinner"></span> Analyzing logs…';
+        '<span class="loading-spinner"></span> Analyzing logs...';
     }
 
     if (hint) {
-      hint.textContent =
-        "Submitting log evidence to the RecallOps API…";
+      hint.textContent = "Submitting log evidence to the selected incident...";
     }
 
-    const controller = new AbortController();
-
-    const timeout = window.setTimeout(
-      () => controller.abort(),
-      window.RECALLOPS_CONFIG?.REQUEST_TIMEOUT_MS || 15000
-    );
-
     try {
-      const response = await fetch(
-        `${base}/api/logs/analyze`,
+      const payload = await window.RecallOpsAPI.post(
+        `/api/incidents/${encodeURIComponent(incidentId)}/analyze`,
         {
-          method: "POST",
-
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-
-          body: JSON.stringify({
-            logs,
-            use_memory: $("useMemory")?.checked ?? false
-          }),
-
-          signal: controller.signal
+          error_log: logs,
+          use_memory: $("useMemory")?.checked ?? false,
+          metrics: null,
+          metrics_history: null
         }
       );
-
-      const payload = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(
-          payload.error ||
-          payload.message ||
-          `Request failed (HTTP ${response.status})`
-        );
-      }
 
       renderAnalysis(payload);
 
       setText(
         "analysisHint",
-        "Analysis returned by the backend. Validate findings before taking action."
+        "Analysis returned by the backend. Review findings before taking action."
       );
 
-      notify("Analysis completed.");
-
+      notify("Analysis completed successfully.");
     } catch (error) {
-      const message = error.name === "AbortError"
-        ? "Request timed out."
-        : error.message;
-
-      setText(
-        "analysisHint",
-        `Analysis unavailable: ${message} Check Flask and POST /api/logs/analyze.`
-      );
-
-      notify("Analysis unavailable. Your log preview is still available.");
-
+      setText("analysisHint", `Analysis unavailable: ${error.message}`);
+      notify(`Analysis failed: ${error.message}`);
+      console.error("Analysis request failed:", error);
     } finally {
-      window.clearTimeout(timeout);
-
       if (button) {
         button.disabled = false;
         button.classList.remove("is-loading");
-
         button.innerHTML =
           '<span>✳</span> Analyze logs <span class="button-arrow">→</span>';
       }
@@ -906,6 +888,9 @@
   // ==========================================
 
   function initialize() {
+
+    // Load incidents from the backend
+    loadIncidentOptions();
 
     // Log text input
     $("logInput")?.addEventListener("input", parseEntries);
@@ -1036,14 +1021,10 @@
         apiStatus.textContent = "Offline";
 
       } else {
-        apiStatus.textContent = "Checking…";
+        apiStatus.textContent = "Checkingâ€¦";
 
-        fetch(`${apiBase}/api/health`)
-          .then(response => {
-            if (!response.ok) {
-              throw new Error("API unavailable");
-            }
-
+        window.RecallOpsAPI.get("/api/health")
+          .then(() => {
             apiStatus.textContent = "Online";
           })
           .catch(() => {
@@ -1075,3 +1056,4 @@
   }
 
 })();
+

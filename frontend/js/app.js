@@ -588,10 +588,10 @@ const DEMO_STATS = {
     $("systemMessage").textContent =
       connected
         ? "Connected to the Flask API. Dashboard data is being loaded from the backend."
-        : "The Flask API is not reachable. Displaying clearly labelled sample data.";
+        : "The Flask API is not reachable. No sample incidents are shown as live data.";
 
     $("dataOrigin").textContent =
-      connected ? "LIVE API" : "DEMO DATA";
+      connected ? "LIVE API" : "OFFLINE";
 
     $("dataOrigin").style.color =
       connected ? "var(--green)" : "var(--amber)";
@@ -607,19 +607,24 @@ const DEMO_STATS = {
     refreshButton.disabled = true;
 
     try {
-      const [health, stats, incidents] = await Promise.all([
+      const [health, incidentPayload] = await Promise.all([
         apiGet("/api/health"),
-        apiGet("/api/dashboard/stats"),
-        apiGet("/api/incidents")
+        apiGet("/api/incidents/")
       ]);
 
-      const list = Array.isArray(incidents)
-        ? incidents
-        : incidents.incidents || [];
+      const list = Array.isArray(incidentPayload)
+        ? incidentPayload
+        : incidentPayload.incidents || [];
 
       state.incidents = list.map(normalizeIncident);
       state.source = "api";
 
+      const openCount = state.incidents.filter(row => !/resolved|closed/i.test(row.status)).length;
+      const stats = {
+        total_incidents: state.incidents.length,
+        open_incidents: openCount,
+        resolved_incidents: state.incidents.length - openCount
+      };
       const counts = renderMetrics(stats);
 
       renderRows();
@@ -629,11 +634,10 @@ const DEMO_STATS = {
       toast("Live dashboard data refreshed.", "success");
 
     } catch (error) {
-      state.incidents = DEMO_INCIDENTS.map(normalizeIncident);
+      state.incidents = [];
+      state.source = "offline";
 
-      state.source = "demo";
-
-      const counts = renderMetrics(DEMO_STATS);
+      const counts = renderMetrics({ total_incidents: 0, open_incidents: 0, resolved_incidents: 0, memory_count: "—" });
 
       renderRows();
       renderSeverity(counts);
