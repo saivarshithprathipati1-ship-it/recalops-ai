@@ -1,0 +1,695 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+
+  <meta name="description" content="RecallOps AI Log Analyzer - Transform application logs into structured incident evidence.">
+
+  <title>Log Analyzer | RecallOps AI</title>
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <script src="../js/config.js" defer></script>
+  <script src="../js/pages.js" defer></script>
+  <script src="../js/log-analyzer.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">R</span>
+      <span class="brand-copy">
+        <strong>RecallOps<span>AI</span></strong>
+        <small>INCIDENT INTELLIGENCE</small>
+      </span>
+    </a>
+
+    <div class="workspace-switcher">
+      <span class="workspace-avatar">P</span>
+      <span>
+        <b>Platform workspace</b>
+        <small>Production environment</small>
+      </span>
+      <span class="chevron">⌄</span>
+    </div>
+
+    <nav class="primary-nav">
+
+      <p class="nav-caption">OPERATIONS</p>
+
+      <a href="../index.html" class="nav-item">
+        <span class="nav-icon">◫</span>
+        Command center
+      </a>
+
+      <a href="incidents.html" class="nav-item">
+        <span class="nav-icon">⊙</span>
+        Incidents
+      </a>
+
+      <a href="log-analyzer.html" class="nav-item active">
+        <span class="nav-icon">⌁</span>
+        Log analyzer
+      </a>
+
+      <a href="ai-workspace.html" class="nav-item">
+        <span class="nav-icon">✳</span>
+        AI investigation
+      </a>
+
+      <a href="memory-explorer.html" class="nav-item">
+        <span class="nav-icon">◉</span>
+        Hindsight memory
+      </a>
+
+      <a href="ml-analytics.html" class="nav-item">
+        <span class="nav-icon">⌗</span>
+        ML observability
+      </a>
+
+      <p class="nav-caption">CONFIGURATION</p>
+
+      <a href="settings.html" class="nav-item">
+        <span class="nav-icon">⚙</span>
+        Settings
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+      <div class="connection-row">
+        <span class="pulse-dot"></span>
+        <span>API connection</span>
+        <b id="apiStatus">Checking…</b>
+      </div>
+
+      <div class="user-card">
+        <div class="user-avatar">SV</div>
+        <div>
+          <b>Workspace admin</b>
+          <small>Frontend preview</small>
+        </div>
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-area">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="topbar-left">
+
+        <button
+          class="icon-button mobile-menu"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
+
+        <div class="breadcrumb">
+          Workspace <span>/</span> <b>Log analysis</b>
+        </div>
+
+      </div>
+
+      <div class="topbar-actions">
+        <div class="environment-pill">
+          <span class="pulse-dot"></span>
+          PRODUCTION
+        </div>
+      </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content log-page">
+
+      <!-- PAGE HEADING -->
+      <section class="page-heading log-page-heading">
+
+        <div>
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            OPERATIONS TOOLING
+          </div>
+
+          <h1>Log analyzer</h1>
+
+          <p class="subheading">
+            Turn raw application logs into structured evidence
+            for incident investigation.
+          </p>
+
+        </div>
+
+        <div class="heading-actions">
+
+          <span class="secure-label">
+            ⌑ INPUT IS TREATED AS UNTRUSTED
+          </span>
+
+          <a class="button button-secondary" href="../index.html">
+            ← Command center
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- LOG WORKSPACE -->
+      <section class="log-workspace">
+
+        <div class="log-main-column">
+
+          <!-- SOURCE INPUT PANEL -->
+          <section class="panel log-input-panel">
+
+            <div class="panel-heading log-panel-heading">
+
+              <div>
+                <div class="panel-kicker">01 / SOURCE</div>
+                <h2>Provide log data</h2>
+                <p>Upload a file or paste a log sample to begin.</p>
+              </div>
+
+              <span class="step-indicator">INPUT</span>
+
+            </div>
+
+            <!-- FILE UPLOAD -->
+            <label
+              class="dropzone"
+              id="dropzone"
+              for="logFile"
+            >
+
+              <input
+                id="logFile"
+                type="file"
+                accept=".log,.txt,.json,.csv,text/plain,application/json"
+              >
+
+              <span class="upload-icon">↑</span>
+
+              <strong>Drop your log file here</strong>
+
+              <span class="dropzone-copy">
+                or <u>browse files</u> from your computer
+              </span>
+
+              <span class="dropzone-meta">
+                LOG · TXT · JSON · CSV / MAX 2 MB
+              </span>
+
+            </label>
+
+            <!-- SELECTED FILE -->
+            <div class="file-meta" id="fileMeta" hidden>
+
+              <span class="file-type-icon">▤</span>
+
+              <span class="file-meta-copy">
+                <b id="fileName">log-file.log</b>
+                <small id="fileDetails">
+                  0 KB · Ready to inspect
+                </small>
+              </span>
+
+              <button
+                class="text-button"
+                id="removeFile"
+                type="button"
+              >
+                Remove
+              </button>
+
+            </div>
+
+            <!-- LOG EDITOR -->
+            <div class="editor-heading">
+
+              <label for="logInput" class="field-label">
+                LOG CONTENT
+              </label>
+
+              <span id="lineCount">0 lines</span>
+
+            </div>
+
+            <textarea
+              id="logInput"
+              class="log-input"
+              spellcheck="false"
+              placeholder="Paste application, server or infrastructure logs here…
+
+2026-12-17 14:32:08 ERROR database connection timeout
+2026-12-17 14:32:09 WARN connection pool limit exceeded"
+            ></textarea>
+
+            <div class="input-footer">
+
+              <span>
+                Tip: include timestamps and stack traces when available.
+              </span>
+
+              <button
+                type="button"
+                class="text-button"
+                id="loadSample"
+              >
+                Load sample logs
+              </button>
+
+            </div>
+
+            <!-- ANALYSIS OPTIONS -->
+            <div class="analysis-options">
+
+              <label class="memory-option">
+
+                <input
+                  id="useMemory"
+                  type="checkbox"
+                  checked
+                >
+
+                <span>
+                  <b>Use Hindsight memory</b>
+                  <small>
+                    Compare against previously recorded incidents,
+                    if available.
+                  </small>
+                </span>
+
+              </label>
+
+              <button
+                id="runAnalysis"
+                class="button button-primary analyze-button"
+                type="button"
+              >
+                <span>✳</span>
+                Analyze logs
+                <span class="button-arrow">→</span>
+              </button>
+
+            </div>
+
+            <p class="safety-note">
+              Recommendations only. RecallOps AI will not execute
+              commands or modify infrastructure.
+            </p>
+
+          </section>
+
+          <!-- TELEMETRY PANEL -->
+          <section class="panel parsed-panel">
+
+            <div class="panel-heading log-panel-heading">
+
+              <div>
+                <div class="panel-kicker">02 / TELEMETRY</div>
+                <h2>Log stream</h2>
+                <p>
+                  Client-side preview of detected log levels.
+                </p>
+              </div>
+
+              <span class="live-label">
+                <i></i> LOCAL PARSE
+              </span>
+
+            </div>
+
+            <!-- ADVANCED SEARCH AND FILTER CONTROLS -->
+            <div class="advanced-log-controls">
+
+              <!-- SEARCH -->
+              <label
+                class="log-search-wrap"
+                for="logSearch"
+              >
+
+                <span aria-hidden="true">⌕</span>
+
+                <input
+                  id="logSearch"
+                  type="search"
+                  placeholder="Search logs, messages or services..."
+                  autocomplete="off"
+                >
+
+              </label>
+
+              <!-- SERVICE FILTER -->
+              <label
+                class="service-filter-wrap"
+                for="serviceFilter"
+              >
+
+                <span class="sr-only">
+                  Filter by service
+                </span>
+
+                <select id="serviceFilter">
+
+                  <option value="all">
+                    All services
+                  </option>
+
+                </select>
+
+              </label>
+
+              <!-- CSV EXPORT -->
+              <button
+                class="button button-secondary export-button"
+                id="exportLogs"
+                type="button"
+              >
+                ↓ Export CSV
+              </button>
+
+            </div>
+
+            <!-- SEVERITY FILTERS -->
+            <div class="log-toolbar">
+
+              <div
+                class="filter-tabs"
+                role="group"
+                aria-label="Filter log levels"
+              >
+
+                <button
+                  class="filter-tab active"
+                  data-level="all"
+                  type="button"
+                >
+                  All
+                  <span id="countAll">0</span>
+                </button>
+
+                <button
+                  class="filter-tab"
+                  data-level="error"
+                  type="button"
+                >
+                  Errors
+                  <span id="countError">0</span>
+                </button>
+
+                <button
+                  class="filter-tab"
+                  data-level="warn"
+                  type="button"
+                >
+                  Warnings
+                  <span id="countWarn">0</span>
+                </button>
+
+                <button
+                  class="filter-tab"
+                  data-level="info"
+                  type="button"
+                >
+                  Info
+                  <span id="countInfo">0</span>
+                </button>
+
+              </div>
+
+              <span
+                class="stream-count"
+                id="streamCount"
+              >
+                No entries
+              </span>
+
+            </div>
+
+            <!-- LOG STREAM -->
+            <div
+              class="log-stream"
+              id="logStream"
+            >
+
+              <div class="stream-empty">
+
+                <span>⌁</span>
+
+                <b>Waiting for log input</b>
+
+                <p>
+                  Add or upload a log file to preview its entries here.
+                </p>
+
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="log-side-column">
+
+          <!-- ANALYSIS READINESS -->
+          <section class="panel scan-panel">
+
+            <div class="panel-kicker">
+              ANALYSIS READINESS
+            </div>
+
+            <h2>Input overview</h2>
+
+            <p class="side-description">
+              A quick summary of the content currently loaded.
+            </p>
+
+            <div class="readiness-score">
+
+              <div>
+                <strong id="totalLines">0</strong>
+                <small>LOG LINES</small>
+              </div>
+
+              <div
+                class="readiness-ring"
+                id="readinessRing"
+              >
+                <span id="readinessValue">0%</span>
+              </div>
+
+            </div>
+
+            <div class="mini-stat-list">
+
+              <div>
+                <span>
+                  <i class="level-dot error-dot"></i>
+                  Errors
+                </span>
+                <b id="summaryErrors">0</b>
+              </div>
+
+              <div>
+                <span>
+                  <i class="level-dot warn-dot"></i>
+                  Warnings
+                </span>
+                <b id="summaryWarnings">0</b>
+              </div>
+
+              <div>
+                <span>
+                  <i class="level-dot info-dot"></i>
+                  Informational
+                </span>
+                <b id="summaryInfo">0</b>
+              </div>
+
+            </div>
+
+            <div
+              class="readiness-footnote"
+              id="readinessNote"
+            >
+              Add log content to prepare an analysis.
+            </div>
+
+          </section>
+
+          <!-- INTELLIGENCE PIPELINE -->
+          <section class="panel pipeline-panel">
+
+            <div class="panel-kicker">
+              03 / INTELLIGENCE PIPELINE
+            </div>
+
+            <h2>What happens next?</h2>
+
+            <div class="pipeline-step">
+
+              <span class="pipeline-number">1</span>
+
+              <div>
+                <b>Parse & normalize</b>
+                <small>
+                  Extract timestamps, levels and messages.
+                </small>
+              </div>
+
+            </div>
+
+            <div class="pipeline-step">
+
+              <span class="pipeline-number">2</span>
+
+              <div>
+                <b>ML classification</b>
+                <small>
+                  Identify incident category and severity.
+                </small>
+              </div>
+
+            </div>
+
+            <div class="pipeline-step">
+
+              <span class="pipeline-number">3</span>
+
+              <div>
+                <b>AI investigation</b>
+                <small>
+                  Reason over evidence and likely causes.
+                </small>
+              </div>
+
+            </div>
+
+            <div class="pipeline-step">
+
+              <span class="pipeline-number">4</span>
+
+              <div>
+                <b>Historical recall</b>
+                <small>
+                  Find relevant verified incident memories.
+                </small>
+              </div>
+
+            </div>
+
+            <div class="pipeline-note">
+              Actual results depend on the connected backend services.
+            </div>
+
+          </section>
+
+        </aside>
+
+      </section>
+
+      <!-- ANALYSIS RESULTS -->
+      <section
+        class="panel analysis-output-panel"
+        id="analysisResult"
+        aria-live="polite"
+      >
+
+        <div class="panel-heading log-panel-heading">
+
+          <div>
+
+            <div class="panel-kicker">
+              04 / INVESTIGATION
+            </div>
+
+            <h2>Analysis results</h2>
+
+            <p id="analysisHint">
+              Run an analysis to see the backend's findings here.
+            </p>
+
+          </div>
+
+          <span class="review-required">
+            HUMAN REVIEW REQUIRED
+          </span>
+
+        </div>
+
+        <div
+          class="analysis-placeholder"
+          id="analysisPlaceholder"
+        >
+
+          <span>✳</span>
+
+          <div>
+
+            <b>Ready when you are</b>
+
+            <p>
+              Incident classification, probable root cause,
+              historical matches and recommended next steps
+              will appear here after analysis.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div
+          id="analysisFields"
+          class="analysis-fields"
+          hidden
+        ></div>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+
+        <span>
+          RecallOps AI · Incident Response Agent
+        </span>
+
+        <span>
+          Log analysis workspace <b>v0.3.0</b>
+        </span>
+
+      </footer>
+
+    </div>
+
+  </main>
+
+</div>
+
+<div
+  class="toast-region"
+  id="toastRegion"
+  aria-live="polite"
+></div>
+
+</body>
+</html>

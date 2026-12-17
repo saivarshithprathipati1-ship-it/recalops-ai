@@ -1,0 +1,364 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="RecallOps AI incident management workspace">
+  <title>Incident Management | RecallOps AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <script src="../js/config.js" defer></script>
+  <script src="../js/pages.js" defer></script>
+  <script src="../js/incidents.js" defer></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">R</span>
+      <span class="brand-copy">
+        <strong>RecallOps<span>AI</span></strong>
+        <small>INCIDENT INTELLIGENCE</small>
+      </span>
+    </a>
+
+    <div class="workspace-switcher">
+      <span class="workspace-avatar">P</span>
+      <span>
+        <b>Platform workspace</b>
+        <small>Production environment</small>
+      </span>
+      <span class="chevron">⌄</span>
+    </div>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+      <p class="nav-caption">OPERATIONS</p>
+
+      <a href="../index.html" class="nav-item">
+        <span class="nav-icon">◫</span>Command center
+      </a>
+
+      <a href="incidents.html" class="nav-item active">
+        <span class="nav-icon">⊙</span>Incidents
+        <span class="nav-count" id="incidentNavCount">2</span>
+      </a>
+
+      <a href="log-analyzer.html" class="nav-item">
+        <span class="nav-icon">⌁</span>Log analyzer
+      </a>
+
+      <a href="ai-workspace.html" class="nav-item">
+        <span class="nav-icon">✳</span>AI investigation
+      </a>
+
+      <p class="nav-caption nav-gap">INTELLIGENCE</p>
+
+      <a href="memory-explorer.html" class="nav-item">
+        <span class="nav-icon">◉</span>Hindsight memory
+      </a>
+
+      <a href="ml-analytics.html" class="nav-item">
+        <span class="nav-icon">⌗</span>ML observability
+      </a>
+
+      <p class="nav-caption nav-gap">CONFIGURATION</p>
+
+      <a href="settings.html" class="nav-item">
+        <span class="nav-icon">⚙</span>Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="connection-row">
+        <span class="pulse-dot"></span>
+        <span>API connection</span>
+        <b id="incidentApiStatus">Preview</b>
+      </div>
+
+      <div class="user-card">
+        <div class="user-avatar">SV</div>
+        <div>
+          <b>Workspace admin</b>
+          <small>Frontend preview</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">
+          Workspace <span>/</span> <b>Incident management</b>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="environment-pill">
+          <span class="pulse-dot"></span> PRODUCTION
+        </div>
+        <div class="topbar-date" id="incidentToday">—</div>
+      </div>
+    </header>
+
+    <div class="page-content incidents-page">
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            INCIDENT MANAGEMENT
+          </div>
+          <h1>Incident queue</h1>
+          <p class="subheading">
+            Review incidents, prioritize response and track verified resolution.
+          </p>
+        </div>
+
+        <div class="heading-actions">
+          <button class="button button-secondary" id="resetIncidentFilters" type="button">
+            ↻ Reset filters
+          </button>
+          <a class="button button-primary" href="log-analyzer.html">
+            ✳ Analyze logs
+          </a>
+        </div>
+      </section>
+
+      <div class="incident-preview-banner">
+        <span class="preview-banner-icon">i</span>
+        <div>
+          <b>Frontend preview mode</b>
+          <p>Displaying sample incidents. Live incident records will appear when the backend API is connected.</p>
+        </div>
+        <span class="preview-tag">DEMO DATA</span>
+      </div>
+
+      <!-- KPI CARDS -->
+      <section class="incident-metrics">
+
+        <article class="panel incident-metric">
+          <div class="incident-metric-top">
+            <span>Total incidents</span>
+            <span class="metric-icon blue">▤</span>
+          </div>
+          <strong id="metricTotal">5</strong>
+          <small>All recorded incidents</small>
+        </article>
+
+        <article class="panel incident-metric">
+          <div class="incident-metric-top">
+            <span>Open incidents</span>
+            <span class="metric-icon red">!</span>
+          </div>
+          <strong id="metricOpen">2</strong>
+          <small>Awaiting resolution</small>
+        </article>
+
+        <article class="panel incident-metric">
+          <div class="incident-metric-top">
+            <span>Critical incidents</span>
+            <span class="metric-icon amber">⚠</span>
+          </div>
+          <strong id="metricCritical">1</strong>
+          <small>Immediate attention</small>
+        </article>
+
+        <article class="panel incident-metric">
+          <div class="incident-metric-top">
+            <span>Resolved incidents</span>
+            <span class="metric-icon green">✓</span>
+          </div>
+          <strong id="metricResolved">3</strong>
+          <small>Verified outcomes</small>
+        </article>
+
+      </section>
+
+      <!-- INCIDENT TABLE -->
+      <section class="panel incident-queue-panel">
+
+        <div class="panel-heading panel-heading-wide">
+          <div>
+            <div class="panel-kicker">LIVE OPERATIONS</div>
+            <h2>All incidents</h2>
+            <p>Search, filter and inspect incident records.</p>
+          </div>
+
+          <span class="incident-result-count" id="incidentResultCount">
+            5 incidents
+          </span>
+        </div>
+
+        <div class="incident-filters">
+
+          <label class="incident-search">
+            <span>⌕</span>
+            <input
+              id="incidentSearchInput"
+              type="search"
+              placeholder="Search by ID, title or service..."
+              autocomplete="off"
+            >
+          </label>
+
+          <select id="incidentSeverityFilter" aria-label="Filter by severity">
+            <option value="all">All priorities</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+
+          <select id="incidentStatusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="investigating">Investigating</option>
+            <option value="open">Open</option>
+            <option value="resolved">Resolved</option>
+          </select>
+
+        </div>
+
+        <div class="table-scroll">
+          <table class="incident-table">
+            <thead>
+              <tr>
+                <th>INCIDENT</th>
+                <th>SERVICE</th>
+                <th>SEVERITY</th>
+                <th>STATUS</th>
+                <th>UPDATED</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="incidentTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="incident-empty-state" id="incidentEmptyState" hidden>
+          <span>⌕</span>
+          <b>No matching incidents</b>
+          <p>Try changing your search or filters.</p>
+          <button class="button button-secondary" id="clearIncidentFilters" type="button">
+            Clear filters
+          </button>
+        </div>
+
+        <div class="incident-table-footer">
+          <span id="incidentTableSummary">Showing 5 sample incidents</span>
+          <span>LOCAL PREVIEW</span>
+        </div>
+
+      </section>
+
+      <!-- INCIDENT DETAIL -->
+      <section class="panel incident-detail-panel" id="incidentDetailPanel" hidden>
+
+        <div class="panel-heading panel-heading-wide">
+          <div>
+            <div class="panel-kicker">INCIDENT INVESTIGATION</div>
+            <h2 id="detailTitle">Incident details</h2>
+            <p id="detailSubtitle">Select an incident to inspect its information.</p>
+          </div>
+
+          <button class="button button-secondary" id="closeIncidentDetail" type="button">
+            ✕ Close
+          </button>
+        </div>
+
+        <div class="incident-detail-content">
+
+          <div class="incident-detail-main">
+
+            <div class="detail-section">
+              <div class="detail-section-heading">
+                <h3>Incident overview</h3>
+                <span id="detailSeverity" class="priority-badge priority-critical">CRITICAL</span>
+              </div>
+
+              <p id="detailDescription" class="detail-description"></p>
+
+              <div class="detail-info-grid">
+                <div>
+                  <small>INCIDENT ID</small>
+                  <b id="detailId">—</b>
+                </div>
+                <div>
+                  <small>SERVICE</small>
+                  <b id="detailService">—</b>
+                </div>
+                <div>
+                  <small>STATUS</small>
+                  <b id="detailStatus">—</b>
+                </div>
+                <div>
+                  <small>LAST UPDATED</small>
+                  <b id="detailUpdated">—</b>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <h3>Probable root cause</h3>
+              <div class="root-cause-box">
+                <span>✳</span>
+                <p id="detailRootCause"></p>
+              </div>
+              <small class="detail-disclaimer">
+                Probable cause based on sample incident data. Not a verified diagnosis.
+              </small>
+            </div>
+
+            <div class="detail-section">
+              <h3>Recommended actions</h3>
+              <ul id="detailRecommendations" class="recommendation-list"></ul>
+            </div>
+
+          </div>
+
+          <aside class="incident-detail-side">
+            <div class="detail-section">
+              <h3>Investigation timeline</h3>
+              <div class="incident-timeline" id="incidentTimeline"></div>
+            </div>
+
+            <div class="detail-section">
+              <h3>Review status</h3>
+              <div class="human-review-note">
+                <span>✓</span>
+                <div>
+                  <b>Human review required</b>
+                  <p>Review evidence and approve any production changes manually.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>RecallOps AI · Incident Response Agent</span>
+        <span>Incident management <b>v0.3.0</b></span>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,0 +1,274 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>AI Investigation | RecallOps AI</title>
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <script src="../js/config.js" defer></script>
+  <script src="../js/pages.js" defer></script>
+  <script src="../js/ai-workspace.js" defer></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">R</span>
+      <span class="brand-copy">
+        <strong>RecallOps<span>AI</span></strong>
+        <small>INCIDENT INTELLIGENCE</small>
+      </span>
+    </a>
+
+    <div class="workspace-switcher">
+      <span class="workspace-avatar">P</span>
+      <span><b>Platform workspace</b><small>Production environment</small></span>
+      <span class="chevron">⌄</span>
+    </div>
+
+    <nav class="primary-nav">
+      <p class="nav-caption">OPERATIONS</p>
+      <a href="../index.html" class="nav-item"><span class="nav-icon">◫</span>Command center</a>
+      <a href="incidents.html" class="nav-item"><span class="nav-icon">⊙</span>Incidents</a>
+      <a href="log-analyzer.html" class="nav-item"><span class="nav-icon">⌁</span>Log analyzer</a>
+      <a href="ai-workspace.html" class="nav-item active"><span class="nav-icon">✳</span>AI investigation</a>
+
+      <p class="nav-caption nav-gap">INTELLIGENCE</p>
+      <a href="memory-explorer.html" class="nav-item"><span class="nav-icon">◉</span>Hindsight memory</a>
+      <a href="ml-analytics.html" class="nav-item"><span class="nav-icon">⌗</span>ML observability</a>
+
+      <p class="nav-caption nav-gap">CONFIGURATION</p>
+      <a href="settings.html" class="nav-item"><span class="nav-icon">⚙</span>Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="connection-row">
+        <span class="pulse-dot"></span>
+        <span>API connection</span>
+        <b>Preview</b>
+      </div>
+      <div class="user-card">
+        <div class="user-avatar">SV</div>
+        <div><b>Workspace admin</b><small>Frontend preview</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>AI investigation</b></div>
+      </div>
+      <div class="topbar-actions">
+        <div class="environment-pill"><span class="pulse-dot"></span> PRODUCTION</div>
+        <span class="ai-preview-tag">DEMO WORKSPACE</span>
+      </div>
+    </header>
+
+    <div class="page-content ai-investigation-page">
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>INTELLIGENT INCIDENT ANALYSIS</div>
+          <h1>AI investigation workspace</h1>
+          <p class="subheading">Connect incident evidence, examine probable causes and prepare remediation for human review.</p>
+        </div>
+        <a href="incidents.html" class="button button-secondary">← Incident queue</a>
+      </section>
+
+      <section class="ai-preview-banner">
+        <span class="ai-banner-icon">✳</span>
+        <div>
+          <b>Investigation preview mode</b>
+          <p>Sample findings are used to demonstrate the workflow. Real AI reasoning requires the connected backend services.</p>
+        </div>
+        <span class="preview-tag">SAMPLE ANALYSIS</span>
+      </section>
+
+      <!-- Investigation controls -->
+      <section class="panel ai-launch-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="panel-kicker">01 / INVESTIGATION INPUT</div>
+            <h2>Start an investigation</h2>
+            <p>Select an incident and choose the evidence sources to review.</p>
+          </div>
+          <span class="step-indicator">INPUT</span>
+        </div>
+
+        <div class="ai-launch-grid">
+          <label class="ai-form-field">
+            <span>SELECT INCIDENT</span>
+            <select id="aiIncidentSelect">
+              <option value="INC-1048">INC-1048 · Database connection pool exhausted</option>
+              <option value="INC-1047">INC-1047 · Elevated API response latency</option>
+              <option value="INC-1046">INC-1046 · Worker memory threshold exceeded</option>
+              <option value="INC-1045">INC-1045 · Authentication token validation errors</option>
+              <option value="INC-1044">INC-1044 · Storage capacity approaching limit</option>
+            </select>
+          </label>
+
+          <label class="ai-form-field">
+            <span>ANALYSIS DEPTH</span>
+            <select id="aiAnalysisDepth">
+              <option value="standard">Standard investigation</option>
+              <option value="deep">Deep evidence review</option>
+              <option value="quick">Quick triage</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="ai-evidence-options">
+          <label><input type="checkbox" id="includeLogs" checked><span><b>Log evidence</b><small>Application and service logs</small></span></label>
+          <label><input type="checkbox" id="includeMetrics" checked><span><b>Service metrics</b><small>Resource and performance indicators</small></span></label>
+          <label><input type="checkbox" id="includeMemory" checked><span><b>Historical memory</b><small>Previously recorded incidents</small></span></label>
+        </div>
+
+        <div class="ai-launch-footer">
+          <span class="ai-input-note">Analysis results are illustrative and require human verification.</span>
+          <button id="startInvestigation" class="button button-primary" type="button">
+            ✳ Run investigation <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Investigation status -->
+      <section class="ai-run-status" id="aiRunStatus" aria-live="polite" hidden>
+        <span class="loading-spinner"></span>
+        <div><b>Preparing investigation preview</b><small>Loading sample findings...</small></div>
+      </section>
+
+      <!-- Results -->
+      <section id="aiResults" class="ai-results" hidden>
+
+        <div class="ai-results-heading">
+          <div>
+            <div class="panel-kicker">02 / INVESTIGATION FINDINGS</div>
+            <h2 id="aiResultTitle">Investigation results</h2>
+            <p id="aiResultSubtitle">Evidence-based review of the selected incident.</p>
+          </div>
+          <span class="ai-complete-tag">PREVIEW COMPLETE</span>
+        </div>
+
+        <div class="ai-summary-grid">
+          <article class="panel ai-summary-card">
+            <small>INCIDENT SEVERITY</small>
+            <strong id="aiSeverity">CRITICAL</strong>
+          </article>
+          <article class="panel ai-summary-card">
+            <small>ANALYSIS DEPTH</small>
+            <strong id="aiDepth">STANDARD</strong>
+          </article>
+          <article class="panel ai-summary-card">
+            <small>EVIDENCE SOURCES</small>
+            <strong id="aiEvidenceCount">3</strong>
+          </article>
+          <article class="panel ai-summary-card">
+            <small>REVIEW STATUS</small>
+            <strong class="ai-review-value">REQUIRED</strong>
+          </article>
+        </div>
+
+        <div class="ai-results-layout">
+
+          <div class="ai-results-main">
+
+            <section class="panel ai-result-panel">
+              <div class="panel-kicker">03 / ROOT CAUSE ANALYSIS</div>
+              <h3>Probable root cause</h3>
+              <div class="ai-root-cause">
+                <span>✳</span>
+                <p id="aiRootCause"></p>
+              </div>
+              <p class="ai-disclaimer">This is a sample hypothesis, not a verified root cause.</p>
+            </section>
+
+            <section class="panel ai-result-panel">
+              <div class="panel-kicker">04 / ALTERNATIVE HYPOTHESES</div>
+              <h3>Other possible causes</h3>
+              <div id="aiAlternativeCauses" class="ai-hypothesis-list"></div>
+            </section>
+
+            <section class="panel ai-result-panel">
+              <div class="panel-kicker">05 / EVIDENCE REVIEW</div>
+              <h3>Supporting evidence</h3>
+              <div id="aiEvidenceList" class="ai-evidence-list"></div>
+            </section>
+
+            <section class="panel ai-result-panel">
+              <div class="panel-kicker">06 / DIAGNOSTIC GUIDANCE</div>
+              <h3>Recommended diagnostic steps</h3>
+              <ol id="aiDiagnosticSteps" class="ai-steps-list"></ol>
+            </section>
+
+            <section class="panel ai-result-panel">
+              <div class="panel-kicker">07 / REMEDIATION PLAN</div>
+              <h3>Recommended actions</h3>
+              <div id="aiRecommendedActions" class="ai-action-list"></div>
+            </section>
+
+            <section class="panel ai-result-panel">
+              <div class="panel-kicker">08 / PREVENTION</div>
+              <h3>Preventive measures</h3>
+              <ul id="aiPreventiveMeasures" class="ai-prevention-list"></ul>
+            </section>
+
+          </div>
+
+          <aside class="ai-results-side">
+
+            <section class="panel ai-history-panel">
+              <div class="panel-kicker">09 / HINDSIGHT MEMORY</div>
+              <h3>Historical incident matches</h3>
+              <div id="aiHistoricalMatches"></div>
+            </section>
+
+            <section class="panel ai-review-panel">
+              <div class="panel-kicker">10 / GOVERNANCE</div>
+              <h3>Human review required</h3>
+              <p>Review all evidence and recommendations before taking any operational action.</p>
+
+              <label class="ai-review-checkbox">
+                <input type="checkbox" id="aiReviewAcknowledged">
+                <span>I have reviewed these sample findings.</span>
+              </label>
+
+              <button id="aiMarkReviewed" class="button button-primary" type="button" disabled>
+                Mark as reviewed
+              </button>
+
+              <div id="aiReviewMessage" class="ai-review-message" aria-live="polite">
+                Review acknowledgement has not been recorded.
+              </div>
+            </section>
+
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel ai-empty-state" id="aiEmptyState">
+        <span>✳</span>
+        <b>Ready to investigate</b>
+        <p>Select an incident and run an investigation preview to explore root-cause analysis, evidence and remediation guidance.</p>
+      </section>
+
+      <footer class="page-footer">
+        <span>RecallOps AI · Incident Response Agent</span>
+        <span>AI investigation workspace <b>v0.4.0</b></span>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
