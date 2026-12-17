@@ -5,15 +5,22 @@
 
 # Virtual environments
 .venv/
+.venv-*/
 venv/
 
 # Python cache
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 
-# Testing cache
+# Local databases
+*.db
+instance/
+
+# Testing and coverage
 .pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
 
 # IDE files
 .vscode/
