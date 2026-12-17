@@ -1,0 +1,14 @@
+ backend/app.py                  | 103 [32m+++++++++++++++[m
+ backend/config.py               |  21 [32m+++[m
+ backend/database.py             |  75 [32m+++++++++++[m
+ backend/models/__init__.py      |  14 [32m++[m
+ backend/models/incident.py      |  94 [32m++++++++++++++[m
+ backend/models/incident_log.py  |  55 [32m++++++++[m
+ backend/models/prediction.py    |  67 [32m++++++++++[m
+ backend/models/resolution.py    |  67 [32m++++++++++[m
+ backend/models/user.py          |  49 [32m+++++++[m
+ backend/routes/incident_logs.py | 129 [32m+++++++++++++++++++[m
+ backend/routes/incidents.py     | 278 [32m++++++++++++++++++++++++++++++++++++++++[m
+ backend/routes/predictions.py   | 144 [32m+++++++++++++++++++++[m
+ backend/routes/resolutions.py   | 147 [32m+++++++++++++++++++++[m
+ 13 files changed, 1243 insertions(+)
