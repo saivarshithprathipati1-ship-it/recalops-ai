@@ -1,62 +1,251 @@
-
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <title>Hindsight Memory | RecallOps AI</title>
-  <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/live.css">
-  <script src="../js/live.js" defer></script>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#faf7f0">
+
+    <title>ML Observability | RecallOps AI</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/live.css">
+
+    <script src="../js/live.js" defer></script>
+
 </head>
 
 <body>
-<a class="skip-link" href="#liveRoot">Skip to content</a>
+
+<a class="skip-link" href="#liveRoot">
+    Skip to content
+</a>
+
 <div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="../index.html">
-      <span class="brand-mark" aria-hidden="true">R</span>
-      <span class="brand-copy"><strong>RecallOps<span>AI</span></strong><small>INCIDENT INTELLIGENCE</small></span>
-    </a>
 
-    <div class="workspace-switcher">
-      <span class="workspace-avatar">P</span>
-      <span><b>Platform workspace</b><small>Local / cloud workspace</small></span>
-      <span class="chevron">⌄</span>
-    </div>
+    <!-- SIDEBAR -->
 
-    <nav class="primary-nav">
-      <p class="nav-caption">OPERATIONS</p>
-      <a href="../index.html" class="nav-item"><span class="nav-icon">◫</span>Command center</a>
-      <a href="incidents.html" class="nav-item"><span class="nav-icon">⊙</span>Incidents</a>
-      <a href="log-analyzer.html" class="nav-item"><span class="nav-icon">⌁</span>Log analyzer</a>
-      <a href="ai-workspace.html" class="nav-item"><span class="nav-icon">✳</span>AI investigation</a>
+    <aside class="sidebar" id="sidebar">
 
-      <p class="nav-caption nav-gap">INTELLIGENCE</p>
-      <a href="memory-explorer.html" class="nav-item active" aria-current="page"><span class="nav-icon">◉</span>Hindsight memory</a>
-      <a href="ml-analytics.html" class="nav-item"><span class="nav-icon">⌗</span>ML observability</a>
+        <a class="brand" href="../index.html">
 
-      <p class="nav-caption nav-gap">CONFIGURATION</p>
-      <a href="settings.html" class="nav-item"><span class="nav-icon">⚙</span>Settings</a>
-    </nav>
+            <span class="brand-mark" aria-hidden="true">
 
-    <div class="sidebar-footer">
-      <div class="connection-row"><span class="pulse-dot"></span><span>API</span><b id="liveConnection">Checking</b></div>
-      <div class="user-card">
-        <div class="user-avatar">SV</div>
-        <div><b>Workspace admin</b><small>Connected workspace</small></div>
-      </div>
-    </div>
-  </aside>
+                <svg viewBox="0 0 36 36"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linejoin="round">
 
-  <main class="main-area">
-    <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="menuToggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace / <b>Memory explorer</b></div></div><span id="modeLabel" class="environment-pill">Connecting</span></header>
-    <div class="page-content live-page" id="liveRoot" tabindex="-1" data-page="memory-explorer">
-      <section class="page-heading"><div><h1>Memory explorer</h1><p id="pageDescription" class="subheading"></p></div></section>
-      <p id="liveNotice" role="status" aria-live="polite"></p><div id="liveContent"></div>
-    </div>
-  </main>
+                    <path d="M18 4 32 12 18 20 4 12Z
+                             M4 18l14 8 14-8
+                             M4 24l14 8 14-8"/>
+
+                </svg>
+
+            </span>
+
+            <span class="brand-copy">
+
+                <strong>RecallOPS <span>AI</span></strong>
+
+                <small>INCIDENT INTELLIGENCE</small>
+
+            </span>
+
+        </a>
+
+        <!-- WORKSPACE -->
+
+        <div class="workspace-switcher">
+
+            <span class="workspace-avatar">P</span>
+
+            <span>
+
+                <b>Platform workspace</b>
+
+                <small>Local / cloud workspace</small>
+
+            </span>
+
+            <span class="chevron">⌄</span>
+
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <nav class="primary-nav" aria-label="Main navigation">
+
+            <p class="nav-caption">OPERATIONS</p>
+
+            <a href="../index.html" class="nav-item">
+
+                <span class="nav-icon">◫</span>
+                Home
+
+            </a>
+
+            <a href="incidents.html" class="nav-item">
+
+                <span class="nav-icon">⊙</span>
+                Incidents
+
+            </a>
+
+            <a href="log-analyzer.html" class="nav-item">
+
+                <span class="nav-icon">⌁</span>
+                Log analyzer
+
+            </a>
+
+            <a href="ai-workspace.html" class="nav-item">
+
+                <span class="nav-icon">✳</span>
+                Investigation
+
+            </a>
+
+            <p class="nav-caption nav-gap">
+                INTELLIGENCE
+            </p>
+
+            <a href="memory-explorer.html" class="nav-item">
+
+                <span class="nav-icon">◉</span>
+                Memory recall
+
+            </a>
+
+            <a href="ml-analytics.html"
+               class="nav-item active"
+               aria-current="page">
+
+                <span class="nav-icon">⌗</span>
+                Models &amp; analytics
+
+            </a>
+
+            <p class="nav-caption nav-gap">
+                CONFIGURATION
+            </p>
+
+            <a href="settings.html" class="nav-item">
+
+                <span class="nav-icon">⚙</span>
+                Settings
+
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <div class="connection-row">
+
+                <span class="pulse-dot"></span>
+
+                <span>API</span>
+
+                <b id="liveConnection">Checking</b>
+
+            </div>
+
+            <div class="user-card">
+
+                <div class="user-avatar">SV</div>
+
+                <div>
+
+                    <b>Workspace admin</b>
+
+                    <small>Connected workspace</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="icon-button mobile-menu"
+                        id="menuToggle"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    ☰
+
+                </button>
+
+                <div class="breadcrumb">
+
+                    Workspace / <b>Models &amp; analytics</b>
+
+                </div>
+
+            </div>
+
+            <span id="modeLabel"
+                  class="environment-pill">
+
+                Connecting
+
+            </span>
+
+        </header>
+
+        <!-- ML ANALYTICS CONTENT -->
+
+        <div class="page-content live-page"
+             id="liveRoot"
+             tabindex="-1"
+             data-page="ml-analytics">
+
+            <section class="page-heading">
+
+                <div>
+
+                    <h1>Models &amp; analytics</h1>
+
+                    <p id="pageDescription"
+                       class="subheading"></p>
+
+                </div>
+
+            </section>
+
+            <!-- STATUS NOTIFICATION -->
+
+            <p id="liveNotice"
+               role="status"
+               aria-live="polite"></p>
+
+            <!-- DYNAMIC ML CONTENT -->
+
+            <div id="liveContent"></div>
+
+        </div>
+
+    </main>
+
 </div>
+
 </body>
 </html>

@@ -1,49 +1,240 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="RecallOps AI incident response command center">
-  <title>RecallOps AI — Incident Command</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/live.css">
-  <script src="js/live.js" defer></script>
-</head>
-<body>
-<a class="skip-link" href="#liveRoot">Skip to content</a>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="index.html" aria-label="RecallOps AI home">
-      <span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3.5 31 11v14L18 32.5 5 25V11L18 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 22V14h5.4a3.1 3.1 0 0 1 0 6.2H11m5.4 0 5.1 3.8M22.5 14H26v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="brand-copy"><strong>RecallOps<span>AI</span></strong><small>INCIDENT INTELLIGENCE</small></span>
-    </a>
-    <div class="workspace-switcher"><span class="workspace-avatar">P</span><span><b>Platform workspace</b><small>Local / cloud workspace</small></span><span class="chevron">⌄</span></div>
-    <nav class="primary-nav" aria-label="Main navigation">
-      <p class="nav-caption">OPERATIONS</p>
-      <a href="index.html" class="nav-item active" aria-current="page"><span class="nav-icon">◫</span>Command center</a>
-      <a href="pages/incidents.html" class="nav-item"><span class="nav-icon">⊙</span>Incidents</a>
-      <a href="pages/log-analyzer.html" class="nav-item"><span class="nav-icon">⌁</span>Log analyzer</a>
-      <a href="pages/ai-workspace.html" class="nav-item"><span class="nav-icon">✳</span>AI investigation</a>
-      <p class="nav-caption nav-gap">INTELLIGENCE</p>
-      <a href="pages/memory-explorer.html" class="nav-item"><span class="nav-icon">◉</span>Hindsight memory</a>
-      <a href="pages/ml-analytics.html" class="nav-item"><span class="nav-icon">⌗</span>ML observability</a>
-      <p class="nav-caption nav-gap">CONFIGURATION</p>
-      <a href="pages/settings.html" class="nav-item"><span class="nav-icon">⚙</span>Settings</a>
-    </nav>
-    <div class="sidebar-footer">
-      <div class="connection-row"><span class="pulse-dot"></span><span>API</span><b id="liveConnection">Checking</b></div>
-      <div class="user-card"><div class="user-avatar">SV</div><div><b>Workspace admin</b><small>Connected workspace</small></div><button class="icon-button" aria-label="User menu">···</button></div>
-    </div>
-  </aside>
+    <meta charset="utf-8">
 
-  <main class="main-area">
-    <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="menuToggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace / <b>Command center</b></div></div><span id="modeLabel" class="environment-pill">Connecting</span></header>
-    <div class="page-content live-page" id="liveRoot" tabindex="-1" data-page="index">
-      <section class="page-heading"><div><h1>Command center</h1><p id="pageDescription" class="subheading"></p></div></section>
-      <p id="liveNotice" role="status" aria-live="polite"></p><div id="liveContent"></div>
-    </div>
-  </main>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#faf7f0">
+
+    <meta name="description"
+          content="RecallOps AI incident response command center">
+
+    <title>RecallOps AI — Incident Command</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/live.css">
+
+    <script src="js/live.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#liveRoot">
+    Skip to content
+</a>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand"
+           href="index.html"
+           aria-label="RecallOps AI home">
+
+            <span class="brand-mark" aria-hidden="true">
+
+                <svg viewBox="0 0 36 36"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linejoin="round">
+
+                    <path d="M18 4 32 12 18 20 4 12Z
+                             M4 18l14 8 14-8
+                             M4 24l14 8 14-8"/>
+
+                </svg>
+
+            </span>
+
+            <span class="brand-copy">
+
+                <strong>RecallOPS <span>AI</span></strong>
+
+                <small>INCIDENT INTELLIGENCE</small>
+
+            </span>
+
+        </a>
+
+        <div class="workspace-switcher">
+
+            <span class="workspace-avatar">P</span>
+
+            <span>
+                <b>Platform workspace</b>
+                <small>Local / cloud workspace</small>
+            </span>
+
+            <span class="chevron">⌄</span>
+
+        </div>
+
+        <nav class="primary-nav"
+             aria-label="Main navigation">
+
+            <p class="nav-caption">OPERATIONS</p>
+
+            <a href="index.html"
+               class="nav-item active"
+               aria-current="page">
+
+                <span class="nav-icon">◫</span>
+                Home
+
+            </a>
+
+            <a href="pages/incidents.html"
+               class="nav-item">
+
+                <span class="nav-icon">⊙</span>
+                Incidents
+
+            </a>
+
+            <a href="pages/log-analyzer.html"
+               class="nav-item">
+
+                <span class="nav-icon">⌁</span>
+                Log analyzer
+
+            </a>
+
+            <a href="pages/ai-workspace.html"
+               class="nav-item">
+
+                <span class="nav-icon">✳</span>
+                Investigation
+
+            </a>
+
+            <p class="nav-caption nav-gap">
+                INTELLIGENCE
+            </p>
+
+            <a href="pages/memory-explorer.html"
+               class="nav-item">
+
+                <span class="nav-icon">◉</span>
+                Memory recall
+
+            </a>
+
+            <a href="pages/ml-analytics.html"
+               class="nav-item">
+
+                <span class="nav-icon">⌗</span>
+                Models &amp; analytics
+
+            </a>
+
+            <p class="nav-caption nav-gap">
+                CONFIGURATION
+            </p>
+
+            <a href="pages/settings.html"
+               class="nav-item">
+
+                <span class="nav-icon">⚙</span>
+                Settings
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="connection-row">
+
+                <span class="pulse-dot"></span>
+                <span>API</span>
+
+                <b id="liveConnection">Checking</b>
+
+            </div>
+
+            <div class="user-card">
+
+                <div class="user-avatar">SV</div>
+
+                <div>
+                    <b>Workspace admin</b>
+                    <small>Connected workspace</small>
+                </div>
+
+                <button class="icon-button"
+                        aria-label="User menu">
+                    ···
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="icon-button mobile-menu"
+                        id="menuToggle"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    ☰
+
+                </button>
+
+                <div class="breadcrumb">
+                    Workspace / <b>Home</b>
+                </div>
+
+            </div>
+
+            <span id="modeLabel"
+                  class="environment-pill">
+
+                Connecting
+
+            </span>
+
+        </header>
+
+        <div class="page-content live-page"
+             id="liveRoot"
+             tabindex="-1"
+             data-page="index">
+
+            <section class="page-heading">
+
+                <div>
+
+                    <h1>Home</h1>
+
+                    <p id="pageDescription"
+                       class="subheading"></p>
+
+                </div>
+
+            </section>
+
+            <p id="liveNotice"
+               role="status"
+               aria-live="polite"></p>
+
+            <div id="liveContent"></div>
+
+        </div>
+
+    </main>
+
 </div>
+
 </body>
 </html>
